@@ -1,6 +1,6 @@
 /**
  * @file    rc.c
- * @brief   遥控指令换算，见 rc.h。未在硬件上验证
+ * @brief   遥控指令换算，见 rc.h
  */
 #include "rc.h"
 

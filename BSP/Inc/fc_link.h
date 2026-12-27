@@ -1,6 +1,6 @@
 /**
  * @file    fc_link.h
- * @brief   和飞控(Pixhawk 6C / PX4)的 MAVLink 通信：收遥控、解锁、落地、电池数据。未在硬件上验证
+ * @brief   和飞控(Pixhawk 6C / PX4)的 MAVLink 通信：收遥控、解锁、落地、电池数据
  *
  * 本层只收数据、发心跳和数据请求，不会让飞控解锁、上锁或改模式。
  * 只能由一个任务调用；其他任务请用 APP 层的 App_FcGet() / App_RcGet()。

@@ -1,6 +1,6 @@
 /**
  * @file    app_rc.c
- * @brief   遥控通信任务，见 app_rc.h。未在硬件上验证
+ * @brief   遥控通信任务，见 app_rc.h
  */
 #include "app_rc.h"
 

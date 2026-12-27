@@ -1,6 +1,6 @@
 /**
  * @file    fc_port.h
- * @brief   飞控串口端口：中断接收 + 环形缓冲，阻塞发送。未在硬件上验证
+ * @brief   飞控串口端口：中断接收 + 环形缓冲，阻塞发送
  *
  * 占用 UART4（PC10=TX，PC11=RX，115200 8N1），接 Pixhawk 的 TELEM2。
  * 引脚和波特率由 CubeMX 决定；换串口只改 fc_port.c 开头的几个宏。

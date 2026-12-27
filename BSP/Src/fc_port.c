@@ -1,6 +1,6 @@
 /**
  * @file    fc_port.c
- * @brief   飞控串口收发，见 fc_port.h。未在硬件上验证
+ * @brief   飞控串口收发，见 fc_port.h
  *
  * 接收流程：来 1 个字节 -> 触发中断 -> HAL_UART_RxCpltCallback() 放进环形缓冲
  *           -> 通信任务用 Fc_PortRead() 取走。

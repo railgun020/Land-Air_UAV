@@ -1,6 +1,6 @@
 /**
  * @file    fc_link.c
- * @brief   MAVLink 收发，见 fc_link.h。未在硬件上验证
+ * @brief   MAVLink 收发，见 fc_link.h
  */
 #include "fc_link.h"
 
