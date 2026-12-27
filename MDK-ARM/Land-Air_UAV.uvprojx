@@ -340,7 +340,7 @@
               <MiscControls>--diag_suppress=1041</MiscControls>
               <Define>USE_PWR_LDO_SUPPLY,USE_HAL_DRIVER,STM32H723xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Drivers/CMSIS/RTOS2/Include;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;../BSP/Inc;../APP/Inc;../LIB/Inc</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Drivers/CMSIS/RTOS2/Include;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;../BSP/Inc;../APP/Inc;../LIB/mavlink;../LIB/Inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -702,10 +702,32 @@
               <FileType>1</FileType>
               <FilePath>../BSP/Src/servo_port.c</FilePath>
             </File>
+            <File>
+              <FileName>fc_port.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../BSP/Src/fc_port.c</FilePath>
+            </File>
+            <File>
+              <FileName>fc_link.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../BSP/Src/fc_link.c</FilePath>
+            </File>
+            <File>
+              <FileName>rc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../BSP/Src/rc.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
           <GroupName>APP</GroupName>
+          <Files>
+            <File>
+              <FileName>app_rc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../APP/Src/app_rc.c</FilePath>
+            </File>
+          </Files>
         </Group>
         <Group>
           <GroupName>::CMSIS</GroupName>
