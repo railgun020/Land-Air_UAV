@@ -10,20 +10,23 @@
   使用 PWM + DIR 与硬件 TIM 编码器接口。
 - 关节舵机：飞特 STS3250，共 8 路；左右开合 4 路挂 USART2（ID 1～4），
   前后俯仰 4 路挂 USART3（ID 5～8），两路均为 1 Mbps、8N1、HDSEL 单线半双工。
+- 遥控：接收机接 Pixhawk 6C，STM32 经 UART4 读取，见 `BSP/README_RC.md`。
 - 飞行时翼轮作为桨叶保护，地面时翼轮转为车轮；俯仰关节用于坡道车身调平。
   模式状态机、IMU 采样与姿态闭环由 APP/LIB 实现，当前目录仍为空，待后续开发。
 
 ## 工程结构
 
 ```text
-APP/                 应用层（待开发）
+APP/                 应用层（待开发），已有遥控通信任务 app_rc
 LIB/                 算法库（待开发）
+  mavlink/           MAVLink v2 官方库（第三方，不要手改）
 BSP/
   Inc/               电机、舵机及板级接口头文件
   Src/               驱动与板级映射实现
   README.md          MG310 电机接口与接线说明
   README_STS3250.md  STS3250 寄存器/协议层说明
   README_SERVO.md    八舵机关节接口、标定及使用说明
+  README_RC.md       遥控模块接线与用法
 Core/                CubeMX 生成的外设初始化与 FreeRTOS 任务框架
 Drivers/             STM32H7 HAL/CMSIS
 Middlewares/         FreeRTOS / CMSIS-RTOS2

@@ -1,0 +1,4 @@
+来源：https://github.com/mavlink/c_library_v2 （MAVLink 官方自动生成的 C 头文件库，MIT 许可证）
+提交：15be055e2cf48cc707555fc7bd16bfc676d2adff（2026-12-18）
+只保留了 common 方言及其依赖 standard、minimal，删掉了各目录的 testsuite.h。
+不要手改这里的文件；要升级就整体替换并更新本说明。
