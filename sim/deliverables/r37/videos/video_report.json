@@ -1,0 +1,51 @@
+{
+  "schema_version": "r37_video_report_v1",
+  "mp4_path": "/home/zy/data/zy-data/学校/课设/deliverables/r37/videos/r37_stock_broadside_2x2.mp4",
+  "contact_sheet_path": "/home/zy/data/zy-data/学校/课设/deliverables/r37/videos/frames/r37_contact_sheet_2x2.png",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 12.5,
+  "duration_s": 24.0,
+  "total_frames": 300,
+  "size_bytes": 2355120,
+  "size_mib": 2.246,
+  "max_abs_diff_all_panels": 0.0,
+  "panels": [
+    {
+      "case_id": "stock_30_main",
+      "frames": 300,
+      "max_abs_diff_vs_raw": 0.0,
+      "nw_events": 0,
+      "render_s": 18.22,
+      "zero_diff_method": "exact_stride4_recording_on_vs_raw_csv"
+    },
+    {
+      "case_id": "stock_35_main",
+      "frames": 300,
+      "max_abs_diff_vs_raw": 0.0,
+      "nw_events": 0,
+      "render_s": 17.05,
+      "zero_diff_method": "exact_stride4_recording_on_vs_raw_csv"
+    },
+    {
+      "case_id": "stock_40_main",
+      "frames": 300,
+      "max_abs_diff_vs_raw": 0.0,
+      "nw_events": 0,
+      "render_s": 16.76,
+      "zero_diff_method": "exact_stride4_recording_on_vs_raw_csv"
+    },
+    {
+      "case_id": "stock_40_alo45_ablation",
+      "frames": 300,
+      "max_abs_diff_vs_raw": 0.0,
+      "nw_events": 0,
+      "render_s": 15.36,
+      "zero_diff_method": "exact_stride4_recording_on_vs_raw_csv"
+    }
+  ],
+  "total_elapsed_s": 75.36,
+  "zero_diff_check_elapsed_s": 63.25
+}

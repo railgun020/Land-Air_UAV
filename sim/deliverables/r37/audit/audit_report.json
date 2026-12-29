@@ -1,0 +1,140 @@
+{
+  "schema_version": "r37_audit_report_v1",
+  "overall_status": "PASS",
+  "counts": {
+    "PASS": 7,
+    "WARN": 0,
+    "FAIL": 0
+  },
+  "elapsed_s": 0.986,
+  "checks": [
+    {
+      "id": "A1_BASE_INTEGRITY",
+      "status": "PASS",
+      "detail": "R9 archive digest & R17-inputs.sha256 (33/33) & HW2.json intact",
+      "evidence": {
+        "r9_ok": true,
+        "r17_rc": 0,
+        "hw2_exists": true
+      }
+    },
+    {
+      "id": "A2_PROTECTED_ISOLATION",
+      "status": "PASS",
+      "detail": "Checked 617 protected files: 0 changed, 0 missing",
+      "evidence": {
+        "total": 617,
+        "changed": [],
+        "missing": []
+      }
+    },
+    {
+      "id": "B1_PHYSICS_REDLINES",
+      "status": "PASS",
+      "detail": "All 8 cases: 1200 Hz, real gravity, stock pos_prop, ground_start=True, zero xfrc",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "B2_RAW_CSV_AND_RECOMPUTE",
+      "status": "PASS",
+      "detail": "Validated 58800 CSV rows (finite, monotonic, zero negative thrust, ESC <= 80 A)",
+      "evidence": {
+        "errors": [],
+        "recomputed": {
+          "stock_30_main": {
+            "raw_300hz_s": 17.066,
+            "native_1200hz_s": 17.089,
+            "diff_s": 0.0229,
+            "pass_10s": true,
+            "nw_sum": 0
+          },
+          "stock_35_main": {
+            "raw_300hz_s": 13.157,
+            "native_1200hz_s": 13.182,
+            "diff_s": 0.0257,
+            "pass_10s": true,
+            "nw_sum": 0
+          },
+          "stock_40_main": {
+            "raw_300hz_s": 12.098,
+            "native_1200hz_s": 12.118,
+            "diff_s": 0.0204,
+            "pass_10s": true,
+            "nw_sum": 0
+          },
+          "stock_40_alo45_ablation": {
+            "raw_300hz_s": 2.361,
+            "native_1200hz_s": 1.782,
+            "diff_s": 0.5785,
+            "pass_10s": false,
+            "nw_sum": 0
+          },
+          "stock_30_soc085": {
+            "raw_300hz_s": 14.359,
+            "native_1200hz_s": 14.379,
+            "diff_s": 0.0202,
+            "pass_10s": true,
+            "nw_sum": 0
+          },
+          "stock_30_fric085": {
+            "raw_300hz_s": 16.121,
+            "native_1200hz_s": 16.139,
+            "diff_s": 0.0186,
+            "pass_10s": false,
+            "nw_sum": 11
+          },
+          "stock_30_mass105": {
+            "raw_300hz_s": 12.754,
+            "native_1200hz_s": 12.773,
+            "diff_s": 0.0194,
+            "pass_10s": true,
+            "nw_sum": 0
+          },
+          "stock_41p5_limit": {
+            "raw_300hz_s": 11.688,
+            "native_1200hz_s": 11.71,
+            "diff_s": 0.0217,
+            "pass_10s": true,
+            "nw_sum": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "B3_PRIMARY_10S_CONTINUOUS",
+      "status": "PASS",
+      "detail": "Primary targets passing >=10 s strict continuous 4w_up_ng_nw (nw=0): 3/3",
+      "evidence": {
+        "primary_ok": 3,
+        "primary_total": 3
+      }
+    },
+    {
+      "id": "C1_VIDEO_AND_ZERO_DIFF",
+      "status": "PASS",
+      "detail": "MP4 2.246 MiB, 1280x720 h264, max_diff=0.000e+00",
+      "evidence": {
+        "ffprobe": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "25/2",
+          "duration": "24.000000"
+        },
+        "size_mib": 2.246,
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "id": "C2_TEMP_CLEANUP",
+      "status": "PASS",
+      "detail": "/dev/shm/r37_vid_tmp cleaned",
+      "evidence": {
+        "tmp_exists": false
+      }
+    }
+  ]
+}

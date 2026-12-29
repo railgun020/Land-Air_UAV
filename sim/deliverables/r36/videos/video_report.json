@@ -1,0 +1,398 @@
+{
+  "schema_version": "r36-video-report-v1",
+  "generated_at": "2026-12-28T16:48:56+0800",
+  "tmp_dir": "/dev/shm/r36_vid_tmp",
+  "tmp_dir_cleaned": true,
+  "total_video_bytes": 3540285,
+  "total_video_mib": 3.3763,
+  "hard_limit_pass": true,
+  "soft_goal_5mib_pass": true,
+  "total_render_wall_s": 34.88,
+  "videos": {
+    "track_a": {
+      "title": "Track A — Corridor Weave Dynamic Avoidance (nominal, s3600)",
+      "output": {
+        "path": "deliverables/r36/videos/r36_track_a_dyn_avoid_2x2.mp4",
+        "bytes": 908900,
+        "mib": 0.8668,
+        "sha256": "186ac6b5d4d31006cc01aeec3303f132b541077693a100938a32cbc600e2ba38",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "15/1",
+        "avg_frame_rate": "15/1",
+        "nb_frames": 208,
+        "duration_s": 13.867,
+        "bit_rate_kbps": 524.35
+      },
+      "crf": 26,
+      "fps": 15,
+      "playback_speed": 1.0,
+      "render_wall_s": 16.41,
+      "panels": [
+        {
+          "position": "top_left",
+          "case_id": "corridor_weave__nominal__baseline_stop_wait__s3600",
+          "algo": "baseline_stop_wait",
+          "outcome": "obs_collision",
+          "success": false,
+          "min_clearance_m": -0.0746,
+          "t_end_s": 10.1033,
+          "time_to_goal_s": null,
+          "raw_csv_gz": "deliverables/r36/dyn_avoid/runs/corridor_weave__nominal__baseline_stop_wait__s3600/raw.csv.gz",
+          "raw_csv_gz_sha256": "74116767e03ec97707efefd8687bc59fe31271fafb7d61183495992cfbe96b73",
+          "summary_json_sha256": "51c5f404d925a299a1e6b266b3360d721f460303228631e138571d2594896686",
+          "source_xml_sha256": "1a01ecb586f7a5a4e2b320039ce791ac38a58eabe470087b9f739e0a0d9bccbc",
+          "render_xml_sha256": "48949b8be46adc87ea4329afbdead96834d2711c4276b30ef7122992d6835945",
+          "render_wall_s": 4.45
+        },
+        {
+          "position": "top_right",
+          "case_id": "corridor_weave__nominal__orca_vel__s3600",
+          "algo": "orca_vel",
+          "outcome": "obs_collision",
+          "success": false,
+          "min_clearance_m": -0.1859,
+          "t_end_s": 6.3133,
+          "time_to_goal_s": null,
+          "raw_csv_gz": "deliverables/r36/dyn_avoid/runs/corridor_weave__nominal__orca_vel__s3600/raw.csv.gz",
+          "raw_csv_gz_sha256": "848aafacfb85178ccd36e4e166d42b273c637dff0e483e8abd06bcfeff6254c9",
+          "summary_json_sha256": "ef8befb33adf2398fd490e79e320e399aaddef91ab72b3e6860949dcc77e14c3",
+          "source_xml_sha256": "1a01ecb586f7a5a4e2b320039ce791ac38a58eabe470087b9f739e0a0d9bccbc",
+          "render_xml_sha256": "48949b8be46adc87ea4329afbdead96834d2711c4276b30ef7122992d6835945",
+          "render_wall_s": 3.38
+        },
+        {
+          "position": "bottom_left",
+          "case_id": "corridor_weave__nominal__cbf_pred__s3600",
+          "algo": "cbf_pred",
+          "outcome": "obs_collision",
+          "success": false,
+          "min_clearance_m": -0.0259,
+          "t_end_s": 10.4875,
+          "time_to_goal_s": null,
+          "raw_csv_gz": "deliverables/r36/dyn_avoid/runs/corridor_weave__nominal__cbf_pred__s3600/raw.csv.gz",
+          "raw_csv_gz_sha256": "5c69904dbca8befc85dceabc2c2695ba1b0db70ae3903fc59107a3fcf1997e43",
+          "summary_json_sha256": "4d0779c5627d6e2f5f9e5cd4815c5f1c33ff33a8473bf6d9cc5746b07e6f6621",
+          "source_xml_sha256": "1a01ecb586f7a5a4e2b320039ce791ac38a58eabe470087b9f739e0a0d9bccbc",
+          "render_xml_sha256": "48949b8be46adc87ea4329afbdead96834d2711c4276b30ef7122992d6835945",
+          "render_wall_s": 3.25
+        },
+        {
+          "position": "bottom_right",
+          "case_id": "corridor_weave__nominal__amphib_over_cbf__s3600",
+          "algo": "amphib_over_cbf",
+          "outcome": "PASS",
+          "success": true,
+          "min_clearance_m": 0.1205,
+          "t_end_s": 13.2342,
+          "time_to_goal_s": 12.8833,
+          "raw_csv_gz": "deliverables/r36/dyn_avoid/runs/corridor_weave__nominal__amphib_over_cbf__s3600/raw.csv.gz",
+          "raw_csv_gz_sha256": "186f3ea6df02d7a267d9d73688b5f740afb3c60025ef6aeb9ccec3293d4d4dcb",
+          "summary_json_sha256": "a7a462a16902f54c4718f0d6eb3b9d68bb6105cb60c5f2f2ad66e08280d41815",
+          "source_xml_sha256": "1a01ecb586f7a5a4e2b320039ce791ac38a58eabe470087b9f739e0a0d9bccbc",
+          "render_xml_sha256": "48949b8be46adc87ea4329afbdead96834d2711c4276b30ef7122992d6835945",
+          "render_wall_s": 3.28
+        }
+      ]
+    },
+    "track_b": {
+      "title": "Track B — ditch_harsh_s3500 4-Layer Evolution (DR harsh, seed=3500)",
+      "output": {
+        "path": "deliverables/r36/videos/r36_track_b_rl_harsh_2x2.mp4",
+        "bytes": 2631385,
+        "mib": 2.5095,
+        "sha256": "ddefb6636151517e25df212811b8afe7bc2e3703da9c19dbac78df0fe55b5c37",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "15/1",
+        "avg_frame_rate": "15/1",
+        "nb_frames": 369,
+        "duration_s": 24.6,
+        "bit_rate_kbps": 855.73
+      },
+      "crf": 26,
+      "fps": 15,
+      "playback_speed": 1.0,
+      "render_wall_s": 16.89,
+      "panels": [
+        {
+          "position": "top_left",
+          "method": "r35_raw",
+          "case_id": "ditch_harsh_s3500",
+          "strict_pass": false,
+          "fail_reason": "lateral_departure",
+          "mode_switches": 20,
+          "max_abs_y_m": 3.5018,
+          "max_yaw_deg": 90.34,
+          "nonwheel_events": 0,
+          "t_end_s": 24.0,
+          "t_goal_s": null,
+          "raw_csv_gz": "deliverables/r36/rl_harsh/runs/r35_raw/ditch_harsh_s3500/raw.csv.gz",
+          "raw_csv_gz_sha256": "845e6d25f14329972ccc5cc21b578c322547f18436a4936a2f4a92da66c7eaf4",
+          "summary_json_sha256": "193b9ddf5630592df318b1bd77631d7b2ce4afce60f06eec7d1c9a8cc8b845a9",
+          "source_xml_sha256": "cffdbc0973626b67cdc33b1b3e5e7371a10531a59037e05816cf2e96917f9c23",
+          "render_xml_sha256": "cffdbc0973626b67cdc33b1b3e5e7371a10531a59037e05816cf2e96917f9c23",
+          "render_wall_s": 2.64
+        },
+        {
+          "position": "top_right",
+          "method": "hysteresis_tuned",
+          "case_id": "ditch_harsh_s3500",
+          "strict_pass": false,
+          "fail_reason": "stalled",
+          "mode_switches": 10,
+          "max_abs_y_m": 1.1534,
+          "max_yaw_deg": 87.48,
+          "nonwheel_events": 2,
+          "t_end_s": 24.0,
+          "t_goal_s": null,
+          "raw_csv_gz": "deliverables/r36/rl_harsh/runs/hysteresis_tuned/ditch_harsh_s3500/raw.csv.gz",
+          "raw_csv_gz_sha256": "b455bdfcb44fda0fc4b0209e5c17516b219b9740a5d171078f663e9bfe0fa25d",
+          "summary_json_sha256": "ef0211e9a677e1b4d2823741c06283f7940c255b8305a25ffeeda27522efb98d",
+          "source_xml_sha256": "cffdbc0973626b67cdc33b1b3e5e7371a10531a59037e05816cf2e96917f9c23",
+          "render_xml_sha256": "cffdbc0973626b67cdc33b1b3e5e7371a10531a59037e05816cf2e96917f9c23",
+          "render_wall_s": 2.56
+        },
+        {
+          "position": "bottom_left",
+          "method": "smoothbus_fsm",
+          "case_id": "ditch_harsh_s3500",
+          "strict_pass": true,
+          "fail_reason": "PASS",
+          "mode_switches": 7,
+          "max_abs_y_m": 0.2426,
+          "max_yaw_deg": 59.56,
+          "nonwheel_events": 0,
+          "t_end_s": 16.6033,
+          "t_goal_s": 15.6208,
+          "raw_csv_gz": "deliverables/r36/rl_harsh/runs/smoothbus_fsm/ditch_harsh_s3500/raw.csv.gz",
+          "raw_csv_gz_sha256": "0fd3224b65bdd1ae8976e77760c3e5c5d1f347378320272daa2f4b432c9f4de5",
+          "summary_json_sha256": "2cd3ead2ad1773dc52cc8246ae18ed607e1bc5d8ba738987ab4627cabad26827",
+          "source_xml_sha256": "cffdbc0973626b67cdc33b1b3e5e7371a10531a59037e05816cf2e96917f9c23",
+          "render_xml_sha256": "cffdbc0973626b67cdc33b1b3e5e7371a10531a59037e05816cf2e96917f9c23",
+          "render_wall_s": 2.57
+        },
+        {
+          "position": "bottom_right",
+          "method": "residual_ppo",
+          "case_id": "ditch_harsh_s3500",
+          "strict_pass": true,
+          "fail_reason": "PASS",
+          "mode_switches": 7,
+          "max_abs_y_m": 0.2177,
+          "max_yaw_deg": 59.33,
+          "nonwheel_events": 0,
+          "t_end_s": 17.5033,
+          "t_goal_s": 16.36,
+          "raw_csv_gz": "deliverables/r36/rl_harsh/runs/residual_ppo/ditch_harsh_s3500/raw.csv.gz",
+          "raw_csv_gz_sha256": "e6c942f9793fd7d6192c6b01d449e679e55453b68dbf4445c70749e18008b64c",
+          "summary_json_sha256": "2912056f5a502aae085a857cb92cf1b83fe4558b375dea84f9908776a7cf4c29",
+          "source_xml_sha256": "cffdbc0973626b67cdc33b1b3e5e7371a10531a59037e05816cf2e96917f9c23",
+          "render_xml_sha256": "cffdbc0973626b67cdc33b1b3e5e7371a10531a59037e05816cf2e96917f9c23",
+          "render_wall_s": 2.62
+        }
+      ]
+    }
+  },
+  "qc_frames": {
+    "track_a": [
+      "deliverables/r36/videos/frames/track_a_t0_00.28s.png",
+      "deliverables/r36/videos/frames/track_a_t1_04.99s.png",
+      "deliverables/r36/videos/frames/track_a_t2_08.87s.png",
+      "deliverables/r36/videos/frames/track_a_t3_13.66s.png",
+      "deliverables/r36/videos/frames/track_a_contact_sheet_2x2.png"
+    ],
+    "track_b": [
+      "deliverables/r36/videos/frames/track_b_t0_00.49s.png",
+      "deliverables/r36/videos/frames/track_b_t1_06.89s.png",
+      "deliverables/r36/videos/frames/track_b_t2_14.27s.png",
+      "deliverables/r36/videos/frames/track_b_t3_24.23s.png",
+      "deliverables/r36/videos/frames/track_b_contact_sheet_2x2.png"
+    ]
+  },
+  "recording_on_vs_off": {
+    "track_a_amphib_over_cbf": {
+      "case_id": "corridor_weave__nominal__amphib_over_cbf__s3600",
+      "exact_match": true,
+      "pass_lt_1e12": true,
+      "max_abs_diff": 0.0,
+      "diffs": {
+        "n_substeps": 0.0,
+        "x_end_m": 0.0,
+        "y_end_m": 0.0,
+        "min_clearance_m": 0.0,
+        "path_length_m": 0.0,
+        "obs_collision_events": 0.0,
+        "wall_collision_events": 0.0,
+        "time_to_goal_s": 0.0,
+        "peak_esc_A": 0.0,
+        "min_flight_V": 0.0
+      },
+      "saved_end": [
+        9.1458,
+        0.1061,
+        12.8833
+      ],
+      "fresh_off_end": [
+        9.1458,
+        0.1061,
+        12.8833
+      ]
+    },
+    "track_b_residual_ppo": {
+      "case_id": "residual_ppo/ditch_harsh_s3500",
+      "model_path": "deliverables/r36/rl_harsh/models/ppo_v1/best_model.zip",
+      "exact_match": true,
+      "pass_lt_1e12": true,
+      "max_abs_diff": 0.0,
+      "max_abs_diff_on_vs_off": 0.0,
+      "max_abs_diff_on_vs_disk": 0.0,
+      "diffs_on_vs_off": {
+        "n_substeps": 0.0,
+        "x_end_m": 0.0,
+        "max_abs_y_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "max_roll_deg": 0.0,
+        "max_pitch_deg": 0.0,
+        "z_max_m": 0.0,
+        "mode_switches": 0.0,
+        "nonwheel_events": 0.0,
+        "t_goal_s": 0.0,
+        "peak_esc_A": 0.0,
+        "min_flight_V": 0.0,
+        "flight_Wh": 0.0,
+        "ground_Wh": 0.0
+      },
+      "diffs_on_vs_disk": {
+        "n_substeps": 0.0,
+        "x_end_m": 0.0,
+        "max_abs_y_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "max_roll_deg": 0.0,
+        "max_pitch_deg": 0.0,
+        "z_max_m": 0.0,
+        "mode_switches": 0.0,
+        "nonwheel_events": 0.0,
+        "t_goal_s": 0.0,
+        "peak_esc_A": 0.0,
+        "min_flight_V": 0.0,
+        "flight_Wh": 0.0,
+        "ground_Wh": 0.0
+      },
+      "saved_end": [
+        10.702640405184944,
+        0.2177155882803851,
+        59.32996887350456,
+        16.36
+      ],
+      "fresh_on_end": [
+        10.702640405184944,
+        0.2177155882803851,
+        59.32996887350456,
+        16.36
+      ],
+      "fresh_off_end": [
+        10.702640405184944,
+        0.2177155882803851,
+        59.32996887350456,
+        16.36
+      ]
+    }
+  },
+  "recording_on_vs_off_zero_diff": {
+    "max_abs_diff": 0.0,
+    "exact_zero": true,
+    "pass_lt_1e12": true,
+    "track_a_amphib_over_cbf": {
+      "case_id": "corridor_weave__nominal__amphib_over_cbf__s3600",
+      "exact_match": true,
+      "pass_lt_1e12": true,
+      "max_abs_diff": 0.0,
+      "diffs": {
+        "n_substeps": 0.0,
+        "x_end_m": 0.0,
+        "y_end_m": 0.0,
+        "min_clearance_m": 0.0,
+        "path_length_m": 0.0,
+        "obs_collision_events": 0.0,
+        "wall_collision_events": 0.0,
+        "time_to_goal_s": 0.0,
+        "peak_esc_A": 0.0,
+        "min_flight_V": 0.0
+      },
+      "saved_end": [
+        9.1458,
+        0.1061,
+        12.8833
+      ],
+      "fresh_off_end": [
+        9.1458,
+        0.1061,
+        12.8833
+      ]
+    },
+    "track_b_residual_ppo": {
+      "case_id": "residual_ppo/ditch_harsh_s3500",
+      "model_path": "deliverables/r36/rl_harsh/models/ppo_v1/best_model.zip",
+      "exact_match": true,
+      "pass_lt_1e12": true,
+      "max_abs_diff": 0.0,
+      "max_abs_diff_on_vs_off": 0.0,
+      "max_abs_diff_on_vs_disk": 0.0,
+      "diffs_on_vs_off": {
+        "n_substeps": 0.0,
+        "x_end_m": 0.0,
+        "max_abs_y_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "max_roll_deg": 0.0,
+        "max_pitch_deg": 0.0,
+        "z_max_m": 0.0,
+        "mode_switches": 0.0,
+        "nonwheel_events": 0.0,
+        "t_goal_s": 0.0,
+        "peak_esc_A": 0.0,
+        "min_flight_V": 0.0,
+        "flight_Wh": 0.0,
+        "ground_Wh": 0.0
+      },
+      "diffs_on_vs_disk": {
+        "n_substeps": 0.0,
+        "x_end_m": 0.0,
+        "max_abs_y_m": 0.0,
+        "max_yaw_deg": 0.0,
+        "max_roll_deg": 0.0,
+        "max_pitch_deg": 0.0,
+        "z_max_m": 0.0,
+        "mode_switches": 0.0,
+        "nonwheel_events": 0.0,
+        "t_goal_s": 0.0,
+        "peak_esc_A": 0.0,
+        "min_flight_V": 0.0,
+        "flight_Wh": 0.0,
+        "ground_Wh": 0.0
+      },
+      "saved_end": [
+        10.702640405184944,
+        0.2177155882803851,
+        59.32996887350456,
+        16.36
+      ],
+      "fresh_on_end": [
+        10.702640405184944,
+        0.2177155882803851,
+        59.32996887350456,
+        16.36
+      ],
+      "fresh_off_end": [
+        10.702640405184944,
+        0.2177155882803851,
+        59.32996887350456,
+        16.36
+      ]
+    }
+  }
+}

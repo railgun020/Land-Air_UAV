@@ -1,0 +1,83 @@
+<mujoco model="atmo_split">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <default>
+    <geom contype="2" conaffinity="1" friction="0.9 0.02 0.001" rgba="0.35 0.40 0.80 1"/>
+    <default class="wheel"><geom contype="2" conaffinity="1" friction="1.4 0.05 0.001" rgba="0.12 0.12 0.12 1"/></default>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="40 40 0.1" contype="1" conaffinity="1" friction="0.9 0.02 0.001"/>
+    <geom name="ramp" type="box" size="2.7000 2.500 0.050" pos="3.5633 0.000 1.3067" euler="0 -0.52360 0" friction="1.2 0.02 0.001" rgba="0.55 0.55 0.60 1" contype="1" conaffinity="1"/>
+    <body name="base" pos="0 0 0.30">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0.073" mass="2.330" diaginertia="0.0067 0.011 0.0088"/>
+      <geom name="base_geom" type="box" size="0.10 0.06 0.02" pos="0 0 0.045"/>
+      <body name="armFL" pos="0.1650 0.0680 0.0940">
+        <joint name="armFL" type="hinge" axis="0 1 0" range="-2.350 2.350" damping="0.05"/>
+        <inertial pos="0 0 0" mass="0.4205" diaginertia="0.001645 0.006420 0.007595"/>
+        <geom name="armFL_geom" type="capsule" fromto="0 0 0 0 0.13673 0.03444" size="0.018" contype="0" conaffinity="0" rgba="0.60 0.60 0.62 1"/>
+        <body name="rotorFL" pos="0 0.13673 0.069563">
+          <inertial pos="0 0 0" mass="0.021" diaginertia="0.000022 0.000022 0.000043"/>
+          <geom name="rotorFL_geom" type="cylinder" size="0.055 0.008" euler="1.5708 0 0" contype="0" conaffinity="0" rgba="0.20 0.20 0.22 1"/>
+        </body>
+        <body name="wheelFL" pos="0 0.13673 0.034438">
+          <joint name="wheelFL" type="hinge" axis="0 1 0" damping="0.002"/>
+          <inertial pos="0 0 0" mass="0.348" diaginertia="0.00243 0.00469 0.00243"/>
+          <geom name="wheelFL_geom" class="wheel" type="cylinder" size="0.127 0.0285" euler="1.5708 0 0"/>
+        </body>
+      </body>
+      <body name="armFR" pos="0.1650 -0.0680 0.0940">
+        <joint name="armFR" type="hinge" axis="0 1 0" range="-2.350 2.350" damping="0.05"/>
+        <inertial pos="0 0 0" mass="0.4205" diaginertia="0.001645 0.006420 0.007595"/>
+        <geom name="armFR_geom" type="capsule" fromto="0 0 0 0 -0.13673 0.03444" size="0.018" contype="0" conaffinity="0" rgba="0.60 0.60 0.62 1"/>
+        <body name="rotorFR" pos="0 -0.13673 0.069563">
+          <inertial pos="0 0 0" mass="0.021" diaginertia="0.000022 0.000022 0.000043"/>
+          <geom name="rotorFR_geom" type="cylinder" size="0.055 0.008" euler="1.5708 0 0" contype="0" conaffinity="0" rgba="0.20 0.20 0.22 1"/>
+        </body>
+        <body name="wheelFR" pos="0 -0.13673 0.034438">
+          <joint name="wheelFR" type="hinge" axis="0 1 0" damping="0.002"/>
+          <inertial pos="0 0 0" mass="0.348" diaginertia="0.00243 0.00469 0.00243"/>
+          <geom name="wheelFR_geom" class="wheel" type="cylinder" size="0.127 0.0285" euler="1.5708 0 0"/>
+        </body>
+      </body>
+      <body name="armRL" pos="-0.1650 0.0680 0.0940">
+        <joint name="armRL" type="hinge" axis="0 1 0" range="-2.350 2.350" damping="0.05"/>
+        <inertial pos="0 0 0" mass="0.4205" diaginertia="0.001645 0.006420 0.007595"/>
+        <geom name="armRL_geom" type="capsule" fromto="0 0 0 0 0.13673 0.03444" size="0.018" contype="0" conaffinity="0" rgba="0.60 0.60 0.62 1"/>
+        <body name="rotorRL" pos="0 0.13673 0.069563">
+          <inertial pos="0 0 0" mass="0.021" diaginertia="0.000022 0.000022 0.000043"/>
+          <geom name="rotorRL_geom" type="cylinder" size="0.055 0.008" euler="1.5708 0 0" contype="0" conaffinity="0" rgba="0.20 0.20 0.22 1"/>
+        </body>
+        <body name="wheelRL" pos="0 0.13673 0.034438">
+          <joint name="wheelRL" type="hinge" axis="0 1 0" damping="0.002"/>
+          <inertial pos="0 0 0" mass="0.348" diaginertia="0.00243 0.00469 0.00243"/>
+          <geom name="wheelRL_geom" class="wheel" type="cylinder" size="0.127 0.0285" euler="1.5708 0 0"/>
+        </body>
+      </body>
+      <body name="armRR" pos="-0.1650 -0.0680 0.0940">
+        <joint name="armRR" type="hinge" axis="0 1 0" range="-2.350 2.350" damping="0.05"/>
+        <inertial pos="0 0 0" mass="0.4205" diaginertia="0.001645 0.006420 0.007595"/>
+        <geom name="armRR_geom" type="capsule" fromto="0 0 0 0 -0.13673 0.03444" size="0.018" contype="0" conaffinity="0" rgba="0.60 0.60 0.62 1"/>
+        <body name="rotorRR" pos="0 -0.13673 0.069563">
+          <inertial pos="0 0 0" mass="0.021" diaginertia="0.000022 0.000022 0.000043"/>
+          <geom name="rotorRR_geom" type="cylinder" size="0.055 0.008" euler="1.5708 0 0" contype="0" conaffinity="0" rgba="0.20 0.20 0.22 1"/>
+        </body>
+        <body name="wheelRR" pos="0 -0.13673 0.034438">
+          <joint name="wheelRR" type="hinge" axis="0 1 0" damping="0.002"/>
+          <inertial pos="0 0 0" mass="0.348" diaginertia="0.00243 0.00469 0.00243"/>
+          <geom name="wheelRR_geom" class="wheel" type="cylinder" size="0.127 0.0285" euler="1.5708 0 0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="servoFL" joint="armFL" kp="3000" kv="60" ctrlrange="-2.350 2.350"/>
+    <position name="servoFR" joint="armFR" kp="3000" kv="60" ctrlrange="-2.350 2.350"/>
+    <position name="servoRL" joint="armRL" kp="3000" kv="60" ctrlrange="-2.350 2.350"/>
+    <position name="servoRR" joint="armRR" kp="3000" kv="60" ctrlrange="-2.350 2.350"/>
+    <motor name="driveFL" joint="wheelFL" ctrlrange="-6 6"/>
+    <motor name="driveFR" joint="wheelFR" ctrlrange="-6 6"/>
+    <motor name="driveRL" joint="wheelRL" ctrlrange="-6 6"/>
+    <motor name="driveRR" joint="wheelRR" ctrlrange="-6 6"/>
+  </actuator>
+</mujoco>

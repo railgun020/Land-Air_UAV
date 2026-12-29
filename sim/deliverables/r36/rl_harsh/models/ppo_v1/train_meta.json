@@ -1,0 +1,98 @@
+{
+  "run_name": "ppo_v1",
+  "steps_requested": 16384,
+  "steps_completed": 16384,
+  "n_envs": 4,
+  "n_steps": 128,
+  "batch_size": 128,
+  "n_epochs": 6,
+  "lr": 0.00025,
+  "ent_coef": 0.004,
+  "seed": 42,
+  "level_probs": {
+    "harsh": 0.48,
+    "stress": 0.4,
+    "mild": 0.08,
+    "nominal": 0.04
+  },
+  "train_scenes": [
+    "mixed",
+    "ditch",
+    "stairs_40",
+    "ramp"
+  ],
+  "train_seed_range": [
+    36000,
+    36199
+  ],
+  "val_seeds": [
+    36500,
+    36501
+  ],
+  "heldout_test_seeds_excluded": [
+    3500,
+    3501,
+    3502,
+    3700,
+    3701,
+    3702,
+    3800,
+    3801,
+    3802
+  ],
+  "oracle": false,
+  "decision_hz": 10,
+  "physics_hz": 1200,
+  "stop_reason": "completed",
+  "best_val_score": 44.84072859177829,
+  "eval_history": [
+    {
+      "timesteps": 4096,
+      "val_mean_reward": 23.816757200727285,
+      "val_strict_rate": 0.75,
+      "val_trav_rate": 0.75,
+      "val_mean_switches": 4.75,
+      "val_mean_max_y": 0.03635125241318773,
+      "val_mean_max_yaw": 14.829220766902145,
+      "val_mean_nw": 0.0,
+      "val_score": 34.32529616238217
+    },
+    {
+      "timesteps": 8192,
+      "val_mean_reward": 31.94769615270497,
+      "val_strict_rate": 0.875,
+      "val_trav_rate": 0.875,
+      "val_mean_switches": 4.875,
+      "val_mean_max_y": 0.01655449272735522,
+      "val_mean_max_yaw": 4.639351218533647,
+      "val_mean_nw": 0.0,
+      "val_score": 44.84072859177829
+    },
+    {
+      "timesteps": 12288,
+      "val_mean_reward": 23.812521625815183,
+      "val_strict_rate": 0.75,
+      "val_trav_rate": 0.75,
+      "val_mean_switches": 4.75,
+      "val_mean_max_y": 0.0240161017522319,
+      "val_mean_max_yaw": 12.45699292442761,
+      "val_mean_nw": 0.0,
+      "val_score": 34.4396719795938
+    },
+    {
+      "timesteps": 16384,
+      "val_mean_reward": 21.708326625066363,
+      "val_strict_rate": 0.75,
+      "val_trav_rate": 0.75,
+      "val_mean_switches": 4.75,
+      "val_mean_max_y": 0.042211179801574406,
+      "val_mean_max_yaw": 13.196399032562532,
+      "val_mean_nw": 0.0,
+      "val_score": 32.29850667343823
+    }
+  ],
+  "total_wall_s": 753.33,
+  "avg_fps": 21.75,
+  "torch_version": "2.14.1+cpu",
+  "cuda_available": false
+}

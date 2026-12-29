@@ -1,0 +1,457 @@
+{
+  "units_note": "All specific energies are TOTAL Wh (prop + wheel + servo + hotel) divided by measured forward dist_m from 1200 Hz MuJoCo runs; powers are avg_total_W (total electrical draw) unless noted.",
+  "ground_calib": {
+    "e_ground_Wh_m": 0.004316,
+    "P_ground_W": 13.69,
+    "v_ground_mps": 0.88126,
+    "calib_roll_total_Wh": 0.04222,
+    "calib_roll_dist_m": 9.782,
+    "energy_breakdown_Wh": {
+      "prop_Wh": 0.0,
+      "wheel_Wh": 0.00396,
+      "servo_Wh": 0.02284,
+      "hotel_Wh": 0.01542
+    }
+  },
+  "flight_calib": {
+    "e_fly_amphib_Wh_m": 0.195615,
+    "e_fly_amphib_prop_only_Wh_m": 0.191549,
+    "e_fly_quad_same_hw_Wh_m": 0.192336,
+    "e_fly_quad_lw_Wh_m": 0.109494,
+    "e_fly_quad_lw_10pct_Wh_m": 0.163845,
+    "e_fly_quad_lw_15pct_Wh_m": 0.150231,
+    "e_fly_quad_lw_20pct_Wh_m": 0.137048,
+    "e_fly_quad_lw_25pct_Wh_m": 0.124446,
+    "e_fly_quad_lw_26pct_Wh_m": 0.123057,
+    "e_fly_quad_lw_26_4pct_Wh_m": 0.123057,
+    "note_26pct": "tag calib_fly__quad_lw_26pct removes 4 wheels + 4 drives only (keeps ground battery): mass 4.6208 kg = 26.43% reduction; quad_lightweight removes ground battery too: 4.2708 kg = 32.00% reduction."
+  },
+  "hover_calib": {
+    "P_hover_amphib_W": 1238.32,
+    "P_hover_quad_same_hw_W": 1217.54,
+    "P_hover_quad_lw_W": 694.81,
+    "P_hover_amphib_prop_only_W": 1212.42,
+    "P_hover_quad_lw_prop_only_W": 689.81
+  },
+  "transition_energy": {
+    "E_trans_Wh": 0.90967,
+    "E_trans_per_switch_Wh": 0.45484,
+    "definition": "Additional electrical energy of ONE full takeoff+landing transition cycle (2 mode switches: ground->air TO_AIR and air->ground TO_GROUND) above pure ground rolling plus pure cruise flight.",
+    "formula_estimator_1": "E_trans_i = E_total_amphib_i - [ e_ground_Wh_m * (D_nom_i - L_fly_zone_i) + e_fly_amphib_Wh_m * L_fly_zone_i ]",
+    "formula_estimator_2_trace_check": "E_trans2_i = E_total_amphib_i - [ e_ground_Wh_m * (dist_m_i - dx_FLY_trace_i) + e_fly_amphib_Wh_m * dx_FLY_trace_i ]",
+    "E_trans_est1_mean_Wh": 0.90967,
+    "E_trans_est1_half_spread_Wh": 0.00342,
+    "E_trans_est1_rel_std": 0.00532,
+    "E_trans_est2_values_Wh": [
+      0.99847,
+      0.98971
+    ],
+    "E_trans_est2_mean_Wh": 0.99409,
+    "error_budget_note": "The two nominal-geometry estimates (18 m and 30 m missions) agree within ±0.0034 Wh (±0.38% half-spread, rel std 0.53%). Using trace-measured FLY dx gives mean 0.9941 Wh (~9.3% higher) because part of TO_GROUND forward motion is non-cruise. Model omits extra quad takeoff/landing penalty (conservative against amphib).",
+    "per_mission_details": {
+      "long_range_hybrid": {
+        "measured_total_Wh": 1.90902,
+        "nominal_mission_distance_D_m": 18.0,
+        "measured_forward_dist_m": 17.826,
+        "nominal_fly_zone_length_m": 4.8,
+        "trace_cruise_FLY_dx_m": 4.3576,
+        "pure_segment_energy_model_Wh": 0.99592,
+        "E_trans_est1_nominal_geometry_Wh": 0.9131,
+        "E_trans_est2_trace_fly_dx_Wh": 0.99847
+      },
+      "long_range_30m": {
+        "measured_total_Wh": 1.95397,
+        "nominal_mission_distance_D_m": 30.0,
+        "measured_forward_dist_m": 29.783,
+        "nominal_fly_zone_length_m": 4.800000000000001,
+        "trace_cruise_FLY_dx_m": 4.3686,
+        "pure_segment_energy_model_Wh": 1.04772,
+        "E_trans_est1_nominal_geometry_Wh": 0.90625,
+        "E_trans_est2_trace_fly_dx_Wh": 0.98971
+      }
+    }
+  },
+  "break_even_formula": {
+    "r_be_asymp_formula": "r_be_asymp = (e_fly_amphib - e_fly_quad) / (e_fly_amphib - e_ground)",
+    "r_be_D_formula": "r_be(D) = r_be_asymp + E_trans_Wh / ((e_fly_amphib - e_ground) * D) = [(e_fly_amphib - e_fly_quad)*D + E_trans_Wh] / [(e_fly_amphib - e_ground)*D]",
+    "d_ground_be_formula": "d_ground_be(D) = D * r_be(D) = [(e_fly_amphib - e_fly_quad)*D + E_trans_Wh] / (e_fly_amphib - e_ground)"
+  },
+  "by_deadweight": {
+    "32%": {
+      "nominal_deadweight_frac": 0.32,
+      "actual_mass_kg": 4.2708,
+      "actual_deadweight_frac_vs_stock": 0.320023,
+      "quad_vehicle_mode_in_calib_fly": "quad_lightweight",
+      "e_fly_quad_Wh_m": 0.109494,
+      "r_be_asymp": 0.45019,
+      "r_be_asymp_pct": 45.02,
+      "r_be_with_E_trans_by_D": {
+        "15": {
+          "D_m": 15,
+          "d_ground_be_m": 11.5081,
+          "r_be_D": 0.76721,
+          "r_be_D_pct": 76.72
+        },
+        "20": {
+          "D_m": 20,
+          "d_ground_be_m": 13.7591,
+          "r_be_D": 0.68796,
+          "r_be_D_pct": 68.8
+        },
+        "25": {
+          "D_m": 25,
+          "d_ground_be_m": 16.0101,
+          "r_be_D": 0.6404,
+          "r_be_D_pct": 64.04
+        },
+        "30": {
+          "D_m": 30,
+          "d_ground_be_m": 18.261,
+          "r_be_D": 0.6087,
+          "r_be_D_pct": 60.87
+        },
+        "50": {
+          "D_m": 50,
+          "d_ground_be_m": 27.2649,
+          "r_be_D": 0.5453,
+          "r_be_D_pct": 54.53
+        },
+        "100": {
+          "D_m": 100,
+          "d_ground_be_m": 49.7745,
+          "r_be_D": 0.49775,
+          "r_be_D_pct": 49.77
+        }
+      }
+    },
+    "25%": {
+      "nominal_deadweight_frac": 0.25,
+      "actual_mass_kg": 4.7106,
+      "actual_deadweight_frac_vs_stock": 0.25,
+      "quad_vehicle_mode_in_calib_fly": "quad_lw_25pct",
+      "e_fly_quad_Wh_m": 0.124446,
+      "r_be_asymp": 0.37203,
+      "r_be_asymp_pct": 37.2,
+      "r_be_with_E_trans_by_D": {
+        "15": {
+          "D_m": 15,
+          "d_ground_be_m": 10.3357,
+          "r_be_D": 0.68905,
+          "r_be_D_pct": 68.9
+        },
+        "20": {
+          "D_m": 20,
+          "d_ground_be_m": 12.1958,
+          "r_be_D": 0.60979,
+          "r_be_D_pct": 60.98
+        },
+        "25": {
+          "D_m": 25,
+          "d_ground_be_m": 14.056,
+          "r_be_D": 0.56224,
+          "r_be_D_pct": 56.22
+        },
+        "30": {
+          "D_m": 30,
+          "d_ground_be_m": 15.9161,
+          "r_be_D": 0.53054,
+          "r_be_D_pct": 53.05
+        },
+        "50": {
+          "D_m": 50,
+          "d_ground_be_m": 23.3567,
+          "r_be_D": 0.46713,
+          "r_be_D_pct": 46.71
+        },
+        "100": {
+          "D_m": 100,
+          "d_ground_be_m": 41.9581,
+          "r_be_D": 0.41958,
+          "r_be_D_pct": 41.96
+        }
+      }
+    },
+    "20%": {
+      "nominal_deadweight_frac": 0.2,
+      "actual_mass_kg": 5.0246,
+      "actual_deadweight_frac_vs_stock": 0.200006,
+      "quad_vehicle_mode_in_calib_fly": "quad_lw_20pct",
+      "e_fly_quad_Wh_m": 0.137048,
+      "r_be_asymp": 0.30615,
+      "r_be_asymp_pct": 30.62,
+      "r_be_with_E_trans_by_D": {
+        "15": {
+          "D_m": 15,
+          "d_ground_be_m": 9.3476,
+          "r_be_D": 0.62317,
+          "r_be_D_pct": 62.32
+        },
+        "20": {
+          "D_m": 20,
+          "d_ground_be_m": 10.8783,
+          "r_be_D": 0.54392,
+          "r_be_D_pct": 54.39
+        },
+        "25": {
+          "D_m": 25,
+          "d_ground_be_m": 12.4091,
+          "r_be_D": 0.49636,
+          "r_be_D_pct": 49.64
+        },
+        "30": {
+          "D_m": 30,
+          "d_ground_be_m": 13.9399,
+          "r_be_D": 0.46466,
+          "r_be_D_pct": 46.47
+        },
+        "50": {
+          "D_m": 50,
+          "d_ground_be_m": 20.0629,
+          "r_be_D": 0.40126,
+          "r_be_D_pct": 40.13
+        },
+        "100": {
+          "D_m": 100,
+          "d_ground_be_m": 35.3706,
+          "r_be_D": 0.35371,
+          "r_be_D_pct": 35.37
+        }
+      }
+    },
+    "15%": {
+      "nominal_deadweight_frac": 0.15,
+      "actual_mass_kg": 5.3387,
+      "actual_deadweight_frac_vs_stock": 0.149997,
+      "quad_vehicle_mode_in_calib_fly": "quad_lw_15pct",
+      "e_fly_quad_Wh_m": 0.150231,
+      "r_be_asymp": 0.23724,
+      "r_be_asymp_pct": 23.72,
+      "r_be_with_E_trans_by_D": {
+        "15": {
+          "D_m": 15,
+          "d_ground_be_m": 8.3139,
+          "r_be_D": 0.55426,
+          "r_be_D_pct": 55.43
+        },
+        "20": {
+          "D_m": 20,
+          "d_ground_be_m": 9.5001,
+          "r_be_D": 0.47501,
+          "r_be_D_pct": 47.5
+        },
+        "25": {
+          "D_m": 25,
+          "d_ground_be_m": 10.6863,
+          "r_be_D": 0.42745,
+          "r_be_D_pct": 42.75
+        },
+        "30": {
+          "D_m": 30,
+          "d_ground_be_m": 11.8725,
+          "r_be_D": 0.39575,
+          "r_be_D_pct": 39.58
+        },
+        "50": {
+          "D_m": 50,
+          "d_ground_be_m": 16.6174,
+          "r_be_D": 0.33235,
+          "r_be_D_pct": 33.23
+        },
+        "100": {
+          "D_m": 100,
+          "d_ground_be_m": 28.4795,
+          "r_be_D": 0.28479,
+          "r_be_D_pct": 28.48
+        }
+      }
+    },
+    "26.4%": {
+      "nominal_deadweight_frac": 0.264298,
+      "actual_mass_kg": 4.6208,
+      "actual_deadweight_frac_vs_stock": 0.264298,
+      "quad_vehicle_mode_in_calib_fly": "quad_lw_26pct",
+      "e_fly_quad_Wh_m": 0.123057,
+      "r_be_asymp": 0.37929,
+      "r_be_asymp_pct": 37.93,
+      "r_be_with_E_trans_by_D": {
+        "15": {
+          "D_m": 15,
+          "d_ground_be_m": 10.4447,
+          "r_be_D": 0.69631,
+          "r_be_D_pct": 69.63
+        },
+        "20": {
+          "D_m": 20,
+          "d_ground_be_m": 12.3411,
+          "r_be_D": 0.61706,
+          "r_be_D_pct": 61.71
+        },
+        "25": {
+          "D_m": 25,
+          "d_ground_be_m": 14.2376,
+          "r_be_D": 0.5695,
+          "r_be_D_pct": 56.95
+        },
+        "30": {
+          "D_m": 30,
+          "d_ground_be_m": 16.1341,
+          "r_be_D": 0.5378,
+          "r_be_D_pct": 53.78
+        },
+        "50": {
+          "D_m": 50,
+          "d_ground_be_m": 23.7199,
+          "r_be_D": 0.4744,
+          "r_be_D_pct": 47.44
+        },
+        "100": {
+          "D_m": 100,
+          "d_ground_be_m": 42.6846,
+          "r_be_D": 0.42685,
+          "r_be_D_pct": 42.68
+        }
+      }
+    },
+    "10%": {
+      "nominal_deadweight_frac": 0.1,
+      "actual_mass_kg": 5.6527,
+      "actual_deadweight_frac_vs_stock": 0.100003,
+      "quad_vehicle_mode_in_calib_fly": "quad_lw_10pct",
+      "e_fly_quad_Wh_m": 0.163845,
+      "r_be_asymp": 0.16607,
+      "r_be_asymp_pct": 16.61,
+      "r_be_with_E_trans_by_D": {
+        "15": {
+          "D_m": 15,
+          "d_ground_be_m": 7.2464,
+          "r_be_D": 0.48309,
+          "r_be_D_pct": 48.31
+        },
+        "20": {
+          "D_m": 20,
+          "d_ground_be_m": 8.0767,
+          "r_be_D": 0.40384,
+          "r_be_D_pct": 40.38
+        },
+        "25": {
+          "D_m": 25,
+          "d_ground_be_m": 8.9071,
+          "r_be_D": 0.35628,
+          "r_be_D_pct": 35.63
+        },
+        "30": {
+          "D_m": 30,
+          "d_ground_be_m": 9.7375,
+          "r_be_D": 0.32458,
+          "r_be_D_pct": 32.46
+        },
+        "50": {
+          "D_m": 50,
+          "d_ground_be_m": 13.0589,
+          "r_be_D": 0.26118,
+          "r_be_D_pct": 26.12
+        },
+        "100": {
+          "D_m": 100,
+          "d_ground_be_m": 21.3626,
+          "r_be_D": 0.21363,
+          "r_be_D_pct": 21.36
+        }
+      }
+    }
+  },
+  "cross_validation_18m_30m": {
+    "measured": {
+      "18m": {
+        "scenario": "long_range_hybrid",
+        "measured_amphib_total_Wh": 1.90902,
+        "measured_quad_lw_total_Wh": 1.8698,
+        "amphib_over_quad_lw_ratio": 1.02098,
+        "amphib_savings_pct_vs_quad_lw": -2.1,
+        "verdict_vs_quad_lw": "BELOW break-even (amphib consumes MORE energy than quad_lw by 2.10% — right at critical boundary)",
+        "amphib_measured_wh_per_m": 0.10709,
+        "quad_lw_measured_wh_per_m": 0.105,
+        "quad_lw_calib_fly_wh_per_m": 0.10949,
+        "trace_cruise_FLY_dx_m": 4.358,
+        "trace_pure_ROLL_dx_m": 5.027,
+        "non_cruise_forward_share_r_g": 0.7555,
+        "model_predicted_amphib_wh_per_m_at_measured_r_g": 0.10211,
+        "model_residual_pct_vs_measured_amphib": 4.88,
+        "analytical_r_be_D_at_mission_dist_vs_calib_quad": 0.717
+      },
+      "30m": {
+        "scenario": "long_range_30m",
+        "measured_amphib_total_Wh": 1.95397,
+        "measured_quad_lw_total_Wh": 3.02106,
+        "amphib_over_quad_lw_ratio": 0.64678,
+        "amphib_savings_pct_vs_quad_lw": 35.32,
+        "verdict_vs_quad_lw": "ABOVE break-even (amphib saves 35.32% vs quad_lw)",
+        "amphib_measured_wh_per_m": 0.06561,
+        "quad_lw_measured_wh_per_m": 0.10144,
+        "quad_lw_calib_fly_wh_per_m": 0.10949,
+        "trace_cruise_FLY_dx_m": 4.369,
+        "trace_pure_ROLL_dx_m": 21.163,
+        "non_cruise_forward_share_r_g": 0.8533,
+        "model_predicted_amphib_wh_per_m_at_measured_r_g": 0.06292,
+        "model_residual_pct_vs_measured_amphib": 4.27,
+        "analytical_r_be_D_at_mission_dist_vs_calib_quad": 0.6099
+      }
+    },
+    "fixed_obstacle_critical_distance_D_star_m": 18.154,
+    "fixed_obstacle_note": "For a fixed 4.8 m obstacle fly span and ground rolling elsewhere, model E_amphib(D)=E_trans+e_g*(D-4.8)+e_fly_am*4.8 crosses quad_lw mission-calibrated cruise intensity (0.10500 Wh/m) at D* = 18.15 m — consistent with 18 m sitting just on the losing side and 30 m well past it. Model vs measured amphib Wh/m residuals are only +4.9% (18 m) and +4.3% (30 m), coming from non-steady climb/lift transients in FLY."
+  },
+  "wait_time_T_wait_break_even": {
+    "P_hover_quad_lw_W": 694.81,
+    "P_hover_quad_lw_trace_mean_W": 693.52,
+    "P_wait_amphib_motors_off_measured_W": 12.92,
+    "P_landed_quad_lw_off_measured_W": 7.88,
+    "hotel_only_reference_W": 5.0,
+    "perch_and_wait_measured_total_Wh": {
+      "amphib": 0.09339,
+      "quad_lightweight_hover": 2.99018,
+      "quad_lw_landed": 1.10548
+    },
+    "non_wait_baseline_energy_Wh": {
+      "amphib_E0": 0.05758,
+      "quad_hover_E0": 1.06759,
+      "quad_landed_E0": 1.08535
+    },
+    "vs_hovering_quad_lw": {
+      "amphib_lead_at_T_wait_0_Wh": 1.01001,
+      "amphib_additional_savings_Wh_per_s": 0.18941,
+      "algebraic_signed_crossover_s": -5.33,
+      "physical_T_wait_break_even_s": 0.0,
+      "conclusion": "Amphib already leads at T_wait=0 (pure ground rolling vs full flight for transit) and widens its lead by ~0.189 Wh for every extra second of waiting."
+    },
+    "vs_landed_off_quad_lw_landed": {
+      "amphib_lead_at_T_wait_0_Wh": 1.02777,
+      "algebraic_signed_crossover_s": 734.05,
+      "physical_T_wait_break_even_s": 734.05,
+      "physical_T_wait_break_even_min": 12.23,
+      "conclusion": "Against a fair landed, motors-off quad_lw_landed (measured wait draw 7.88 W vs amphib landed motors-off draw 12.92 W), amphib's ~1.03 Wh transit advantage is slowly eroded after T_wait ≈ 734 s (~12.2 min) IF amphib leaves servos/hotel at 12.9 W. If amphib drops non-essential servo standby to hotel-only (~5.0 W < 7.9 W), amphib never loses to landed quad_lw at any T_wait."
+    }
+  },
+  "e_ground_Wh_m": 0.004316,
+  "P_ground_W": 13.69,
+  "v_ground_mps": 0.88126,
+  "e_fly_amphib_Wh_m": 0.195615,
+  "e_fly_quad_same_hw_Wh_m": 0.192336,
+  "e_fly_quad_lw_Wh_m": 0.109494,
+  "e_fly_quad_lw_10pct_Wh_m": 0.163845,
+  "e_fly_quad_lw_15pct_Wh_m": 0.150231,
+  "e_fly_quad_lw_20pct_Wh_m": 0.137048,
+  "e_fly_quad_lw_25pct_Wh_m": 0.124446,
+  "e_fly_quad_lw_26pct_Wh_m": 0.123057,
+  "P_hover_amphib_W": 1238.32,
+  "P_hover_quad_same_hw_W": 1217.54,
+  "P_hover_quad_lw_W": 694.81,
+  "E_trans_Wh": 0.90967,
+  "r_be_asymp_summary": {
+    "32%": 0.45019,
+    "25%": 0.37203,
+    "20%": 0.30615,
+    "15%": 0.23724,
+    "26.4%": 0.37929,
+    "10%": 0.16607
+  }
+}

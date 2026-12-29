@@ -1,0 +1,149 @@
+{
+  "schema_version": "r36-audit-report-v1",
+  "mode": "precheck",
+  "generated_at": "2026-12-28T16:05:16+0800",
+  "overall_status": "PASS",
+  "passed_count": 5,
+  "warn_count": 0,
+  "failed_count": 0,
+  "assertions": [
+    {
+      "id": "A1_R17_SHA",
+      "status": "PASS",
+      "summary": "R17 manifest (33 entries) verified 100%",
+      "evidence": {
+        "manifest": "docs/forge/evidence/R17-inputs.sha256",
+        "entry_count": 33,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "A2_R9_HW2_SHA",
+      "status": "PASS",
+      "summary": "R9 zip and HW2.json SHA-256 match baseline",
+      "evidence": {
+        "r9_zip": {
+          "path": "deliverables/r9/props/1215_R9_1170-3.zip",
+          "exists": true,
+          "actual": "bfaa24bc56ca75897585894bbce0ac5cf8f72619150823f7f4adcb0209ee8537",
+          "expected": "bfaa24bc56ca75897585894bbce0ac5cf8f72619150823f7f4adcb0209ee8537",
+          "match": true
+        },
+        "hw2_json": {
+          "path": "deliverables/r11/hw2/physics/HW2.json",
+          "exists": true,
+          "actual": "e5213b57af53d8ff954bd97c4c6d0ff7f026f6e843517c5b3c31e74f5327b2bb",
+          "expected": "e5213b57af53d8ff954bd97c4c6d0ff7f026f6e843517c5b3c31e74f5327b2bb",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "A3_LLVM_INTACT",
+      "status": "PASS",
+      "summary": "libLLVM.so.22.1 & 23.1 intact (>100 MiB)",
+      "evidence": {
+        "libLLVM.so.22.1": {
+          "path": "envs/gz/lib/libLLVM.so.22.1",
+          "exists": true,
+          "size_bytes": 195933536,
+          "size_mib": 186.86,
+          "gt_100_mib": true
+        },
+        "libLLVM.so.23.1": {
+          "path": "envs/gz/lib/libLLVM.so.23.1",
+          "exists": true,
+          "size_bytes": 197083240,
+          "size_mib": 187.95,
+          "gt_100_mib": true
+        }
+      }
+    },
+    {
+      "id": "A4_DIR_ISOLATION",
+      "status": "PASS",
+      "summary": "protected snapshot created; scanned 3 py files; violations=0, warnings=0",
+      "evidence": {
+        "snapshot": {
+          "action": "created",
+          "path": "deliverables/r36/audit/baseline_protected_snapshot.json",
+          "file_count": 221,
+          "total_mib": 13.684
+        },
+        "scanned_files": 3,
+        "violations": [],
+        "warnings": [],
+        "venv": {
+          "venv_exists": true,
+          "sys_python_ok": true,
+          "venv_packages": {
+            "numpy": "2.2.6",
+            "mujoco": "3.6.0",
+            "scipy": "1.15.3",
+            "torch": "MISSING:ModuleNotFoundError",
+            "stable_baselines3": "MISSING:ModuleNotFoundError",
+            "gymnasium": "MISSING:ModuleNotFoundError"
+          },
+          "sys_python_returncode": 0,
+          "sys_python_libs": {
+            "numpy": "2.2.6",
+            "mujoco": "3.6.0",
+            "scipy": "1.15.3"
+          },
+          "pyvenv_cfg_exists": true,
+          "pyvenv_cfg": "home = /home/zy/miniconda3/envs/mujoco/bin\ninclude-system-site-packages = true\nversion = 3.10.20"
+        }
+      }
+    },
+    {
+      "id": "A5_NO_CROSS_LEAK_STATIC",
+      "status": "PASS",
+      "summary": "dyn_avoid=1 (planners=0, perception=0), rl_harsh=1; violations=0, warnings=0",
+      "evidence": {
+        "dyn_avoid_files": 1,
+        "dyn_planners": [],
+        "dyn_perceptions": [],
+        "rl_harsh_files": [
+          "atmo_r36/rl_harsh/__init__.py"
+        ],
+        "violations": [],
+        "warnings": []
+      }
+    }
+  ],
+  "failed_assertions": [],
+  "warn_assertions": [],
+  "observed_only": {
+    "warnings": [],
+    "perception_audit": [],
+    "seed_audit": [],
+    "track_a_summary": {},
+    "track_b_summary": {},
+    "research_summary": {},
+    "video_summary": {},
+    "df_avail_gib": 27.737,
+    "shm_avail_gib": 19.195,
+    "venv_health": {
+      "venv_exists": true,
+      "sys_python_ok": true,
+      "venv_packages": {
+        "numpy": "2.2.6",
+        "mujoco": "3.6.0",
+        "scipy": "1.15.3",
+        "torch": "MISSING:ModuleNotFoundError",
+        "stable_baselines3": "MISSING:ModuleNotFoundError",
+        "gymnasium": "MISSING:ModuleNotFoundError"
+      },
+      "sys_python_returncode": 0,
+      "sys_python_libs": {
+        "numpy": "2.2.6",
+        "mujoco": "3.6.0",
+        "scipy": "1.15.3"
+      },
+      "pyvenv_cfg_exists": true,
+      "pyvenv_cfg": "home = /home/zy/miniconda3/envs/mujoco/bin\ninclude-system-site-packages = true\nversion = 3.10.20"
+    }
+  }
+}

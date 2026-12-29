@@ -1,0 +1,574 @@
+{
+  "schema_version": "r36-audit-report-v1",
+  "mode": "full",
+  "generated_at": "2026-12-28T16:51:18+0800",
+  "duration_s": 3.2557,
+  "overall_status": "PASS",
+  "passed_count": 13,
+  "warn_count": 1,
+  "failed_count": 0,
+  "assertions": [
+    {
+      "id": "A1_R17_SHA",
+      "status": "PASS",
+      "summary": "R17 manifest (33 entries) verified 100%",
+      "evidence": {
+        "manifest": "docs/forge/evidence/R17-inputs.sha256",
+        "entry_count": 33,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "A2_R9_HW2_SHA",
+      "status": "PASS",
+      "summary": "R9 zip and HW2.json SHA-256 match baseline",
+      "evidence": {
+        "r9_zip": {
+          "path": "deliverables/r9/props/1215_R9_1170-3.zip",
+          "exists": true,
+          "actual": "bfaa24bc56ca75897585894bbce0ac5cf8f72619150823f7f4adcb0209ee8537",
+          "expected": "bfaa24bc56ca75897585894bbce0ac5cf8f72619150823f7f4adcb0209ee8537",
+          "match": true
+        },
+        "hw2_json": {
+          "path": "deliverables/r11/hw2/physics/HW2.json",
+          "exists": true,
+          "actual": "e5213b57af53d8ff954bd97c4c6d0ff7f026f6e843517c5b3c31e74f5327b2bb",
+          "expected": "e5213b57af53d8ff954bd97c4c6d0ff7f026f6e843517c5b3c31e74f5327b2bb",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "A3_LLVM_INTACT",
+      "status": "PASS",
+      "summary": "libLLVM.so.22.1 & 23.1 intact (>100 MiB)",
+      "evidence": {
+        "libLLVM.so.22.1": {
+          "path": "envs/gz/lib/libLLVM.so.22.1",
+          "exists": true,
+          "size_bytes": 195933536,
+          "size_mib": 186.86,
+          "gt_100_mib": true
+        },
+        "libLLVM.so.23.1": {
+          "path": "envs/gz/lib/libLLVM.so.23.1",
+          "exists": true,
+          "size_bytes": 197083240,
+          "size_mib": 187.95,
+          "gt_100_mib": true
+        }
+      }
+    },
+    {
+      "id": "A4_DIR_ISOLATION",
+      "status": "PASS",
+      "summary": "protected snapshot verified; scanned 15 py files; violations=0, warnings=0",
+      "evidence": {
+        "snapshot": {
+          "action": "verified",
+          "path": "deliverables/r36/audit/baseline_protected_snapshot.json",
+          "baseline_created_at": "2026-12-28T16:05:16+0800",
+          "baseline_file_count": 221,
+          "current_file_count": 221,
+          "added": [],
+          "removed": [],
+          "modified": [],
+          "clean": true
+        },
+        "scanned_files": 15,
+        "violations": [],
+        "warnings": [],
+        "venv": {
+          "venv_exists": true,
+          "sys_python_ok": true,
+          "venv_packages": {
+            "numpy": "2.2.6",
+            "mujoco": "3.6.0",
+            "scipy": "1.15.3",
+            "torch": "2.14.1+cpu",
+            "stable_baselines3": "2.9.2",
+            "gymnasium": "1.4.0"
+          },
+          "sys_python_returncode": 0,
+          "sys_python_libs": {
+            "numpy": "2.2.6",
+            "mujoco": "3.6.0",
+            "scipy": "1.15.3"
+          },
+          "pyvenv_cfg_exists": true,
+          "pyvenv_cfg": "home = /home/zy/miniconda3/envs/mujoco/bin\ninclude-system-site-packages = true\nversion = 3.10.20"
+        }
+      }
+    },
+    {
+      "id": "A5_NO_CROSS_LEAK_STATIC",
+      "status": "PASS",
+      "summary": "dyn_avoid=7 (planners=2, perception=1), rl_harsh=5; violations=0, warnings=0",
+      "evidence": {
+        "dyn_avoid_files": 7,
+        "dyn_planners": [
+          "atmo_r36/dyn_avoid/chassis_ctrl.py",
+          "atmo_r36/dyn_avoid/planners.py"
+        ],
+        "dyn_perceptions": [
+          "atmo_r36/dyn_avoid/perception.py"
+        ],
+        "rl_harsh_files": [
+          "atmo_r36/rl_harsh/__init__.py",
+          "atmo_r36/rl_harsh/controllers.py",
+          "atmo_r36/rl_harsh/env.py",
+          "atmo_r36/rl_harsh/eval.py",
+          "atmo_r36/rl_harsh/train.py"
+        ],
+        "violations": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "B1_TRACK_A_PHYSICS",
+      "status": "PASS",
+      "summary": "checked 72 dyn_avoid runs (goal_ok=17, collision_runs=47, csv=process:4); errors=0, warnings=0",
+      "evidence": {
+        "run_count": 72,
+        "csv_executor": "process:4",
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "B2_TRACK_B_PHYSICS",
+      "status": "WARN",
+      "summary": "checked 148 rl_harsh runs (raw=48); held_out=12/12 across 4 methods (dr_max_diff=0.00e+00); csv=process:4; errors=0, warnings=1",
+      "evidence": {
+        "run_count": 148,
+        "raw_present": 48,
+        "missing_raw_non_heldout": 100,
+        "dr_checked_runs": 48,
+        "dr_max_abs_diff": 0.0,
+        "csv_executor": "process:4",
+        "missing_pairs": [],
+        "method_stats": {
+          "hysteresis_tuned": {
+            "total": 36,
+            "goal_ok": 14,
+            "strict_pass": 10,
+            "traversal_pass": 14,
+            "raw_present": 12
+          },
+          "r35_raw": {
+            "total": 12,
+            "goal_ok": 5,
+            "strict_pass": 3,
+            "traversal_pass": 5,
+            "raw_present": 12
+          },
+          "residual_ppo": {
+            "total": 50,
+            "goal_ok": 45,
+            "strict_pass": 35,
+            "traversal_pass": 44,
+            "raw_present": 12
+          },
+          "smoothbus_fsm": {
+            "total": 50,
+            "goal_ok": 45,
+            "strict_pass": 34,
+            "traversal_pass": 44,
+            "raw_present": 12
+          }
+        },
+        "errors": [],
+        "warnings": [
+          "100 non-heldout extension runs store summary.json only (no raw.csv.gz); all 48 saved raw.csv.gz (including held-out 12x4) verified"
+        ]
+      }
+    },
+    {
+      "id": "B3_RL_ARTIFACTS",
+      "status": "PASS",
+      "summary": "zips=4, curves=1, comp_groups=['hysteresis_tuned', 'r35_raw', 'rl']; errors=0, warnings=0",
+      "evidence": {
+        "valid_zips": [
+          "deliverables/r36/rl_harsh/models/ppo_v1/best_model.zip",
+          "deliverables/r36/rl_harsh/models/ppo_v1/final_model.zip",
+          "deliverables/r36/rl_harsh/models/smoke_check/best_model.zip",
+          "deliverables/r36/rl_harsh/models/smoke_check/final_model.zip"
+        ],
+        "log": {
+          "file": "deliverables/r36/rl_harsh/models/ppo_v1/training_log.csv",
+          "rows": 32,
+          "reward_col": "ep_rew_mean",
+          "reward_min": -10.693,
+          "reward_max": 18.012
+        },
+        "curve_imgs": [
+          "deliverables/r36/rl_harsh/learning_curve.png"
+        ],
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "B4_RESEARCH_VERIFIED",
+      "status": "PASS",
+      "summary": "sources=43, valid_urls=43, verified=43, topics=(dyn=True, rl=True)",
+      "evidence": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "C3_VIDEO_FRAMES_SHM_CLEAN",
+      "status": "PASS",
+      "summary": "qc_frames=10, shm_clean=True",
+      "evidence": {
+        "tmp_dir": "/dev/shm/r36_vid_tmp",
+        "tmp_exists": false,
+        "qc_frame_count": 10,
+        "errors": []
+      }
+    },
+    {
+      "id": "C1_VIDEO_FILES_FFPROBE",
+      "status": "PASS",
+      "summary": "mp4s=2, total=3.376 MiB (hard limit 10 MiB, single 5 MiB); errors=0, warnings=0",
+      "evidence": {
+        "streams": {
+          "r36_track_a_dyn_avoid_2x2.mp4": {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "15/1",
+            "duration": "13.866667",
+            "nb_frames": "208",
+            "nb_read_frames": "208",
+            "size_bytes": 908900,
+            "size_mib": 0.867,
+            "sha256": "186ac6b5d4d31006cc01aeec3303f132b541077693a100938a32cbc600e2ba38"
+          },
+          "r36_track_b_rl_harsh_2x2.mp4": {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "15/1",
+            "duration": "24.600000",
+            "nb_frames": "369",
+            "nb_read_frames": "369",
+            "size_bytes": 2631385,
+            "size_mib": 2.509,
+            "sha256": "ddefb6636151517e25df212811b8afe7bc2e3703da9c19dbac78df0fe55b5c37"
+          }
+        },
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "C2_VIDEO_ZERO_BIAS",
+      "status": "PASS",
+      "summary": "verified 3 recording_on_vs_off record(s); max_abs_diff=0.0",
+      "evidence": {
+        "records": [
+          [
+            "video_report.json.recording_on_vs_off.track_a_amphib_over_cbf",
+            0.0,
+            true
+          ],
+          [
+            "video_report.json.recording_on_vs_off.track_b_residual_ppo",
+            0.0,
+            true
+          ],
+          [
+            "video_report.json.recording_on_vs_off_zero_diff",
+            0.0,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "D1_DYN_AVOID_HONESTY",
+      "status": "PASS",
+      "summary": "report bytes=13487; missing_topics=[], warnings=0",
+      "evidence": {
+        "path": "deliverables/r36/dyn_avoid/report.md",
+        "missing_topics": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "D2_RL_HARSH_HONESTY",
+      "status": "PASS",
+      "summary": "report bytes=11846; missing_topics=[], warnings=0",
+      "evidence": {
+        "path": "deliverables/r36/rl_harsh/report.md",
+        "missing_topics": [],
+        "warnings": []
+      }
+    }
+  ],
+  "failed_assertions": [],
+  "warn_assertions": [
+    {
+      "id": "B2_TRACK_B_PHYSICS",
+      "status": "WARN",
+      "summary": "checked 148 rl_harsh runs (raw=48); held_out=12/12 across 4 methods (dr_max_diff=0.00e+00); csv=process:4; errors=0, warnings=1",
+      "evidence": {
+        "run_count": 148,
+        "raw_present": 48,
+        "missing_raw_non_heldout": 100,
+        "dr_checked_runs": 48,
+        "dr_max_abs_diff": 0.0,
+        "csv_executor": "process:4",
+        "missing_pairs": [],
+        "method_stats": {
+          "hysteresis_tuned": {
+            "total": 36,
+            "goal_ok": 14,
+            "strict_pass": 10,
+            "traversal_pass": 14,
+            "raw_present": 12
+          },
+          "r35_raw": {
+            "total": 12,
+            "goal_ok": 5,
+            "strict_pass": 3,
+            "traversal_pass": 5,
+            "raw_present": 12
+          },
+          "residual_ppo": {
+            "total": 50,
+            "goal_ok": 45,
+            "strict_pass": 35,
+            "traversal_pass": 44,
+            "raw_present": 12
+          },
+          "smoothbus_fsm": {
+            "total": 50,
+            "goal_ok": 45,
+            "strict_pass": 34,
+            "traversal_pass": 44,
+            "raw_present": 12
+          }
+        },
+        "errors": [],
+        "warnings": [
+          "100 non-heldout extension runs store summary.json only (no raw.csv.gz); all 48 saved raw.csv.gz (including held-out 12x4) verified"
+        ]
+      }
+    }
+  ],
+  "observed_only": {
+    "warnings": [],
+    "perception_audit": [
+      {
+        "file": "atmo_r36/dyn_avoid/perception.py",
+        "uses_ray_or_depth": true,
+        "has_noise_model": true,
+        "has_fov_limit": true,
+        "has_range_limit": true
+      }
+    ],
+    "seed_audit": [
+      {
+        "file": "atmo_r36/rl_harsh/env.py:43",
+        "var": "TRAIN_SEEDS",
+        "exempt_heldout": false,
+        "count": 200,
+        "min": 36000,
+        "max": 36199,
+        "overlap_with_heldout": []
+      },
+      {
+        "file": "atmo_r36/rl_harsh/env.py:44",
+        "var": "VAL_SEEDS",
+        "exempt_heldout": true,
+        "count": 8,
+        "min": 36500,
+        "max": 36507,
+        "overlap_with_heldout": []
+      },
+      {
+        "file": "atmo_r36/rl_harsh/env.py:45",
+        "var": "HELDOUT_HARSH_SEEDS",
+        "exempt_heldout": true,
+        "count": 3,
+        "min": 3500,
+        "max": 3502,
+        "overlap_with_heldout": [
+          3500,
+          3501,
+          3502
+        ]
+      },
+      {
+        "file": "atmo_r36/rl_harsh/env.py:46",
+        "var": "UNSEEN_HARSH_SEEDS",
+        "exempt_heldout": true,
+        "count": 3,
+        "min": 3700,
+        "max": 3702,
+        "overlap_with_heldout": []
+      },
+      {
+        "file": "atmo_r36/rl_harsh/env.py:47",
+        "var": "UNSEEN_STRESS_SEEDS",
+        "exempt_heldout": true,
+        "count": 3,
+        "min": 3800,
+        "max": 3802,
+        "overlap_with_heldout": []
+      }
+    ],
+    "track_a_summary": {
+      "run_count": 72,
+      "goal_ok_count": 17,
+      "collision_run_count": 47,
+      "total_csv_rows": 86096,
+      "csv_executor": "process:4"
+    },
+    "track_b_summary": {
+      "run_count": 148,
+      "raw_present": 48,
+      "missing_raw_non_heldout": 100,
+      "held_out_covered": 12,
+      "held_out_expected": 12,
+      "dr_checked_runs": 48,
+      "dr_max_abs_diff": 0.0,
+      "method_stats": {
+        "hysteresis_tuned": {
+          "total": 36,
+          "goal_ok": 14,
+          "strict_pass": 10,
+          "traversal_pass": 14,
+          "raw_present": 12
+        },
+        "r35_raw": {
+          "total": 12,
+          "goal_ok": 5,
+          "strict_pass": 3,
+          "traversal_pass": 5,
+          "raw_present": 12
+        },
+        "residual_ppo": {
+          "total": 50,
+          "goal_ok": 45,
+          "strict_pass": 35,
+          "traversal_pass": 44,
+          "raw_present": 12
+        },
+        "smoothbus_fsm": {
+          "total": 50,
+          "goal_ok": 45,
+          "strict_pass": 34,
+          "traversal_pass": 44,
+          "raw_present": 12
+        }
+      },
+      "total_csv_rows": 260652,
+      "csv_executor": "process:4"
+    },
+    "research_summary": {
+      "total_sources": 43,
+      "valid_urls": 43,
+      "verified_via_search": 43,
+      "covers_dyn_avoid": true,
+      "covers_rl_anti_chatter": true
+    },
+    "video_summary": {
+      "mp4_count": 2,
+      "total_mp4_mib": 3.376,
+      "recommended_under_5mib": true,
+      "streams": {
+        "r36_track_a_dyn_avoid_2x2.mp4": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "15/1",
+          "duration": "13.866667",
+          "nb_frames": "208",
+          "nb_read_frames": "208",
+          "size_bytes": 908900,
+          "size_mib": 0.867,
+          "sha256": "186ac6b5d4d31006cc01aeec3303f132b541077693a100938a32cbc600e2ba38"
+        },
+        "r36_track_b_rl_harsh_2x2.mp4": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "15/1",
+          "duration": "24.600000",
+          "nb_frames": "369",
+          "nb_read_frames": "369",
+          "size_bytes": 2631385,
+          "size_mib": 2.509,
+          "sha256": "ddefb6636151517e25df212811b8afe7bc2e3703da9c19dbac78df0fe55b5c37"
+        }
+      }
+    },
+    "df_avail_gib": 27.713,
+    "shm_avail_gib": 19.195,
+    "venv_health": {
+      "venv_exists": true,
+      "sys_python_ok": true,
+      "venv_packages": {
+        "numpy": "2.2.6",
+        "mujoco": "3.6.0",
+        "scipy": "1.15.3",
+        "torch": "2.14.1+cpu",
+        "stable_baselines3": "2.9.2",
+        "gymnasium": "1.4.0"
+      },
+      "sys_python_returncode": 0,
+      "sys_python_libs": {
+        "numpy": "2.2.6",
+        "mujoco": "3.6.0",
+        "scipy": "1.15.3"
+      },
+      "pyvenv_cfg_exists": true,
+      "pyvenv_cfg": "home = /home/zy/miniconda3/envs/mujoco/bin\ninclude-system-site-packages = true\nversion = 3.10.20"
+    },
+    "timing": {
+      "total_s": 3.2557,
+      "workers": 4,
+      "single_thread_env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "sha256_cache": {
+        "hits": 0,
+        "misses": 225,
+        "bytes_hashed": 97685824,
+        "manifest_seeded": 33
+      },
+      "ast_cache": {
+        "hits": 25,
+        "misses": 15
+      },
+      "phases_s": {
+        "A1_R17_SHA": 0.0511,
+        "A2_R9_HW2_SHA": 0.0725,
+        "A3_LLVM_INTACT": 0.0001,
+        "A4_DIR_ISOLATION": 1.8749,
+        "A5_NO_CROSS_LEAK_STATIC": 0.1015,
+        "B1_TRACK_A_PHYSICS": 0.1415,
+        "B2_TRACK_B_PHYSICS": 0.205,
+        "B3_RL_ARTIFACTS": 0.0035,
+        "B4_RESEARCH_VERIFIED": 0.0008,
+        "C_VIDEOS": 0.8039,
+        "D_HONESTY": 0.0007
+      }
+    }
+  }
+}

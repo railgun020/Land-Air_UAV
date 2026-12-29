@@ -1,0 +1,56 @@
+{
+  "run_name": "ppo_r38_v2",
+  "steps_completed": 8192,
+  "steps_requested": 8192,
+  "n_envs": 4,
+  "thetas": [
+    30.0,
+    35.0,
+    40.0,
+    30.0
+  ],
+  "level_probs": {
+    "nominal": 0.25,
+    "mild": 0.4,
+    "harsh": 0.35
+  },
+  "lr": 0.0003,
+  "ent_coef": 0.0005,
+  "seed": 102,
+  "wall_s": 323.76,
+  "avg_fps": 25.3,
+  "stop_reason": "completed",
+  "best_score": 2.804583333333333,
+  "eval_history": [
+    {
+      "timesteps": 2048,
+      "val_mean_strict_s": 2.455833333333333,
+      "val_pass_rate": 0.125,
+      "val_mean_nw": 15.125,
+      "val_score": 2.804583333333333
+    },
+    {
+      "timesteps": 4096,
+      "val_mean_strict_s": 1.9146874999999999,
+      "val_pass_rate": 0.125,
+      "val_mean_nw": 10.625,
+      "val_score": 2.3084374999999997
+    },
+    {
+      "timesteps": 6144,
+      "val_mean_strict_s": 0.0004166666666666667,
+      "val_pass_rate": 0.0,
+      "val_mean_nw": 41.0,
+      "val_score": -0.40958333333333335
+    },
+    {
+      "timesteps": 8192,
+      "val_mean_strict_s": 0.0,
+      "val_pass_rate": 0.0,
+      "val_mean_nw": 61.0,
+      "val_score": -0.61
+    }
+  ],
+  "best_model_path": "/home/zy/data/zy-data/学校/课设/deliverables/r38/rl/models/ppo_r38_v2/best_model.zip",
+  "final_model_path": "/home/zy/data/zy-data/学校/课设/deliverables/r38/rl/models/ppo_r38_v2/final_model.zip"
+}

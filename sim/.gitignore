@@ -1,0 +1,25 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Heavy simulation runtime outputs (not committed)
+runs/
+traces/
+*.npz
+*.csv.gz
+*.log
+*.tmp
+out/
+scratch/
+baseline_protected_snapshot.json
+
+# External large CAD/asset archives (documented in sim/README.md)
+*.zip
+!deliverables/r36/rl_harsh/models/ppo_v1/best_model.zip
+!deliverables/r38/rl/models/ppo_r38_v2/best_model.zip
+
+# OS / Matplotlib caches
+.DS_Store
+MUJOCO_LOG.TXT

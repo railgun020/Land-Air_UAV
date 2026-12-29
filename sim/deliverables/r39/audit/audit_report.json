@@ -1,0 +1,135 @@
+{
+  "suite": "R39",
+  "overall": "PASS",
+  "n_pass": 9,
+  "n_fail": 0,
+  "elapsed_s": 0.84,
+  "checks": [
+    {
+      "id": "A1_BASE_INTEGRITY",
+      "status": "PASS",
+      "detail": "R9_zip=True, HW2.json=True, R17_rc=0",
+      "evidence": {
+        "r9_ok": true,
+        "hw2_ok": true,
+        "r17_rc": 0
+      }
+    },
+    {
+      "id": "A2_PROTECTED_ISOLATION",
+      "status": "PASS",
+      "detail": "Checked 23384 snapshot files (1859 SHA-256): 0 changed, 0 missing; R38_intact=True",
+      "evidence": {
+        "total_snapshot": 23384,
+        "hashed": 1859,
+        "changed": [],
+        "missing": [],
+        "r38_ok": true
+      }
+    },
+    {
+      "id": "A3_PHYSICS_REDLINES",
+      "status": "PASS",
+      "detail": "Verified 56 main + 6 HDoF runs: 0 violations",
+      "evidence": {
+        "n_main": 56,
+        "n_hdof": 6,
+        "violations": []
+      }
+    },
+    {
+      "id": "A4_FAIRNESS_AND_ENERGY",
+      "status": "PASS",
+      "detail": "Quad zero-servo/wheel fairness & energy closure across 62 runs: 0 errors",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "A5_DATA_AND_PLOTS",
+      "status": "PASS",
+      "detail": "10/10 physics data/plot artifacts present & non-empty",
+      "evidence": {
+        "missing": []
+      }
+    },
+    {
+      "id": "A6_VIDEO_AND_ZERO_BIAS",
+      "status": "PASS",
+      "detail": "Video spec/zero-bias/cleanup checks: 0 issues",
+      "evidence": {
+        "errors": [],
+        "report_keys": [
+          "generated_at",
+          "resolution",
+          "tile_resolution",
+          "fps",
+          "codec",
+          "pix_fmt",
+          "videos",
+          "recording_on_vs_off",
+          "all_zero_bias_pass",
+          "all_under_5mib"
+        ],
+        "main_size_mib": 1.845,
+        "main_stream": {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p"
+        },
+        "secondary_size_mib": 1.763,
+        "recording_max_diffs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shm_tmp_exists": false,
+        "contact_sheets": [
+          "r39_contact_sheet_2x2_p80.png",
+          "r39_perch_wind_contact_sheet_p80.png",
+          "r39_perch_wind_contact_sheet_end.png",
+          "r39_contact_sheet_2x2.png",
+          "r39_perch_wind_contact_sheet_p20.png",
+          "r39_perch_wind_contact_sheet.png",
+          "r39_contact_sheet_2x2_p20.png",
+          "r39_contact_sheet_2x2_p50.png",
+          "r39_contact_sheet_2x2_end.png",
+          "r39_perch_wind_contact_sheet_p50.png"
+        ]
+      }
+    },
+    {
+      "id": "A7_RESEARCH_DELIVERABLES",
+      "status": "PASS",
+      "detail": "Research docs/benchmarks verified: 0 issues",
+      "evidence": {
+        "errors": [],
+        "n_systems": 9,
+        "n_urls": 9
+      }
+    },
+    {
+      "id": "A8_TRUTH_FREE_STATIC",
+      "status": "PASS",
+      "detail": "Static truth-token hits in atmo_r39/controllers.py: 0",
+      "evidence": {
+        "hits": []
+      }
+    },
+    {
+      "id": "A9_README_COMPLETE",
+      "status": "PASS",
+      "detail": "README.md exists=True, size=17125",
+      "evidence": {
+        "exists": true,
+        "size": 17125
+      }
+    }
+  ]
+}

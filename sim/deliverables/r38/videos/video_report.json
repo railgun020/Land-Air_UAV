@@ -1,0 +1,50 @@
+{
+  "schema_version": "r38_video_report_v1",
+  "mp4_path": "/home/zy/data/zy-data/学校/课设/deliverables/r38/videos/r38_onboard_rl_2x2.mp4",
+  "contact_sheet_path": "/home/zy/data/zy-data/学校/课设/deliverables/r38/videos/frames/r38_contact_sheet_2x2.png",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 12.5,
+  "duration_s": 24.0,
+  "total_frames": 300,
+  "size_bytes": 2181169,
+  "size_mib": 2.08,
+  "max_abs_diff_all_panels": 4.9999739793804565e-05,
+  "panels": [
+    {
+      "method": "oracle_false_ppo",
+      "case_id": "nom_30_s38900",
+      "frames": 300,
+      "checked_rows": 7176,
+      "max_abs_diff_vs_raw": 4.99967540150692e-05,
+      "nw_events": 0
+    },
+    {
+      "method": "oracle_false_ppo",
+      "case_id": "nom_40_s38900",
+      "frames": 300,
+      "checked_rows": 7176,
+      "max_abs_diff_vs_raw": 4.9999739793804565e-05,
+      "nw_events": 0
+    },
+    {
+      "method": "oracle_false_ppo",
+      "case_id": "nom_41p5_s38900",
+      "frames": 300,
+      "checked_rows": 7176,
+      "max_abs_diff_vs_raw": 4.999485827816841e-05,
+      "nw_events": 0
+    },
+    {
+      "method": "oracle_false_ppo",
+      "case_id": "pert_30_soc085_s38900",
+      "frames": 300,
+      "checked_rows": 7176,
+      "max_abs_diff_vs_raw": 4.999739531541536e-05,
+      "nw_events": 0
+    }
+  ],
+  "total_elapsed_s": 103.32
+}

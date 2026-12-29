@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-12-28 22:59:46",
+  "resolution": [
+    1280,
+    720
+  ],
+  "tile_resolution": [
+    640,
+    360
+  ],
+  "fps": 10,
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "videos": {
+    "main": {
+      "path": "/home/zy/data/zy-data/学校/课设/deliverables/r39/videos/r39_amphib_vs_quad_scenes_2x2.mp4",
+      "filename": "r39_amphib_vs_quad_scenes_2x2.mp4",
+      "size_bytes": 1934885,
+      "size_mib": 1.8453,
+      "under_5mib": true,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "fps": 10,
+      "n_frames": 260,
+      "duration_s": 26.0,
+      "bitrate_bps": 595349,
+      "bitrate_mbps": 0.5953,
+      "encoder_options": [
+        "-crf",
+        "18",
+        "-maxrate",
+        "2800k",
+        "-bufsize",
+        "5600k"
+      ],
+      "moov_faststart": true,
+      "panels": [
+        "long_range_hybrid__amphib",
+        "low_ceiling_narrow__amphib",
+        "low_ceiling_narrow__quad_lightweight",
+        "rough_high_gap_quad_wins__quad_lightweight"
+      ],
+      "contact_sheet": "/home/zy/data/zy-data/学校/课设/deliverables/r39/videos/frames/r39_contact_sheet_2x2.png"
+    },
+    "aux": {
+      "path": "/home/zy/data/zy-data/学校/课设/deliverables/r39/videos/r39_perch_wind_2x2.mp4",
+      "filename": "r39_perch_wind_2x2.mp4",
+      "size_bytes": 1848638,
+      "size_mib": 1.763,
+      "under_5mib": true,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "fps": 10,
+      "n_frames": 234,
+      "duration_s": 23.4,
+      "bitrate_bps": 632012,
+      "bitrate_mbps": 0.632,
+      "encoder_options": [
+        "-crf",
+        "18",
+        "-maxrate",
+        "2800k",
+        "-bufsize",
+        "5600k"
+      ],
+      "moov_faststart": true,
+      "panels": [
+        "perch_and_wait__amphib",
+        "perch_and_wait__quad_lw_landed",
+        "adverse_crosswind_strong__amphib",
+        "adverse_crosswind_strong__quad_lightweight"
+      ],
+      "contact_sheet": "/home/zy/data/zy-data/学校/课设/deliverables/r39/videos/frames/r39_perch_wind_contact_sheet.png"
+    }
+  },
+  "recording_on_vs_off": {
+    "long_range_hybrid__amphib": {
+      "scene_id": "long_range_hybrid",
+      "vehicle_mode": "amphib",
+      "tag": "long_range_hybrid__amphib",
+      "for_render_on": true,
+      "for_render_off": false,
+      "compared_fields": [
+        "x",
+        "y",
+        "z",
+        "flight_Wh",
+        "ground_Wh"
+      ],
+      "compared_rows": 546,
+      "rows_equal_length": true,
+      "per_field_max_abs_diff": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "flight_Wh": 0.0,
+        "ground_Wh": 0.0
+      },
+      "max_abs_diff": 0.0,
+      "zero_bias_pass": true,
+      "sim_end_t_s": 10.9,
+      "goal_reached": true,
+      "goal_time_s": 10.9,
+      "final_wh": 1.90902,
+      "final_x": 18.626,
+      "ref_total_Wh": 1.90902
+    },
+    "low_ceiling_narrow__amphib": {
+      "scene_id": "low_ceiling_narrow",
+      "vehicle_mode": "amphib",
+      "tag": "low_ceiling_narrow__amphib",
+      "for_render_on": true,
+      "for_render_off": false,
+      "compared_fields": [
+        "x",
+        "y",
+        "z",
+        "flight_Wh",
+        "ground_Wh"
+      ],
+      "compared_rows": 661,
+      "rows_equal_length": true,
+      "per_field_max_abs_diff": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "flight_Wh": 0.0,
+        "ground_Wh": 0.0
+      },
+      "max_abs_diff": 0.0,
+      "zero_bias_pass": true,
+      "sim_end_t_s": 13.2,
+      "goal_reached": true,
+      "goal_time_s": 13.2,
+      "final_wh": 0.05707,
+      "final_x": 11.583,
+      "ref_total_Wh": 0.05707
+    },
+    "low_ceiling_narrow__quad_lightweight": {
+      "scene_id": "low_ceiling_narrow",
+      "vehicle_mode": "quad_lightweight",
+      "tag": "low_ceiling_narrow__quad_lightweight",
+      "for_render_on": true,
+      "for_render_off": false,
+      "compared_fields": [
+        "x",
+        "y",
+        "z",
+        "flight_Wh",
+        "ground_Wh"
+      ],
+      "compared_rows": 1301,
+      "rows_equal_length": true,
+      "per_field_max_abs_diff": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "flight_Wh": 0.0,
+        "ground_Wh": 0.0
+      },
+      "max_abs_diff": 0.0,
+      "zero_bias_pass": true,
+      "sim_end_t_s": 26.0,
+      "goal_reached": false,
+      "goal_time_s": null,
+      "final_wh": 5.82538,
+      "final_x": 2.513,
+      "ref_total_Wh": 5.82538
+    },
+    "rough_high_gap_quad_wins__quad_lightweight": {
+      "scene_id": "rough_high_gap_quad_wins",
+      "vehicle_mode": "quad_lightweight",
+      "tag": "rough_high_gap_quad_wins__quad_lightweight",
+      "for_render_on": true,
+      "for_render_off": false,
+      "compared_fields": [
+        "x",
+        "y",
+        "z",
+        "flight_Wh",
+        "ground_Wh"
+      ],
+      "compared_rows": 329,
+      "rows_equal_length": true,
+      "per_field_max_abs_diff": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "flight_Wh": 0.0,
+        "ground_Wh": 0.0
+      },
+      "max_abs_diff": 0.0,
+      "zero_bias_pass": true,
+      "sim_end_t_s": 6.56,
+      "goal_reached": true,
+      "goal_time_s": 6.56,
+      "final_wh": 1.29222,
+      "final_x": 12.608,
+      "ref_total_Wh": 1.29222
+    },
+    "perch_and_wait__amphib": {
+      "scene_id": "perch_and_wait",
+      "vehicle_mode": "amphib",
+      "tag": "perch_and_wait__amphib",
+      "for_render_on": true,
+      "for_render_off": false,
+      "compared_fields": [
+        "x",
+        "y",
+        "z",
+        "flight_Wh",
+        "ground_Wh"
+      ],
+      "compared_rows": 1163,
+      "rows_equal_length": true,
+      "max_abs_diff": 0.0,
+      "zero_bias_pass": true,
+      "sim_end_t_s": 23.24,
+      "goal_reached": true,
+      "final_wh": 0.09339,
+      "final_x": 9.582,
+      "ref_total_Wh": 0.09339
+    },
+    "perch_and_wait__quad_lw_landed": {
+      "scene_id": "perch_and_wait",
+      "vehicle_mode": "quad_lw_landed",
+      "tag": "perch_and_wait__quad_lw_landed",
+      "for_render_on": true,
+      "for_render_off": false,
+      "compared_fields": [
+        "x",
+        "y",
+        "z",
+        "flight_Wh",
+        "ground_Wh"
+      ],
+      "compared_rows": 717,
+      "rows_equal_length": true,
+      "max_abs_diff": 0.0,
+      "zero_bias_pass": true,
+      "sim_end_t_s": 14.32,
+      "goal_reached": true,
+      "final_wh": 1.10548,
+      "final_x": 9.617,
+      "ref_total_Wh": 1.10548
+    },
+    "adverse_crosswind_strong__amphib": {
+      "scene_id": "adverse_crosswind_strong",
+      "vehicle_mode": "amphib",
+      "tag": "adverse_crosswind_strong__amphib",
+      "for_render_on": true,
+      "for_render_off": false,
+      "compared_fields": [
+        "x",
+        "y",
+        "z",
+        "flight_Wh",
+        "ground_Wh"
+      ],
+      "compared_rows": 763,
+      "rows_equal_length": true,
+      "max_abs_diff": 0.0,
+      "zero_bias_pass": true,
+      "sim_end_t_s": 15.24,
+      "goal_reached": true,
+      "final_wh": 0.07806,
+      "final_x": 12.583,
+      "ref_total_Wh": 0.07806
+    },
+    "adverse_crosswind_strong__quad_lightweight": {
+      "scene_id": "adverse_crosswind_strong",
+      "vehicle_mode": "quad_lightweight",
+      "tag": "adverse_crosswind_strong__quad_lightweight",
+      "for_render_on": true,
+      "for_render_off": false,
+      "compared_fields": [
+        "x",
+        "y",
+        "z",
+        "flight_Wh",
+        "ground_Wh"
+      ],
+      "compared_rows": 392,
+      "rows_equal_length": true,
+      "max_abs_diff": 0.0,
+      "zero_bias_pass": true,
+      "sim_end_t_s": 7.82,
+      "goal_reached": true,
+      "final_wh": 1.64761,
+      "final_x": 12.62,
+      "ref_total_Wh": 1.64761
+    }
+  },
+  "all_zero_bias_pass": true,
+  "all_under_5mib": true
+}

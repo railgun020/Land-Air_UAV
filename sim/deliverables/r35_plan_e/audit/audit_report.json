@@ -1,0 +1,1134 @@
+{
+  "schema_version": "r35-audit-report-v1",
+  "mode": "full",
+  "generated_at": "2026-12-28T11:35:13+0800",
+  "overall_status": "PASS",
+  "passed_count": 16,
+  "failed_count": 0,
+  "assertions": [
+    {
+      "id": "A1_R17_SHA",
+      "status": "PASS",
+      "summary": "R17 manifest (33 entries) verified 100%",
+      "evidence": {
+        "manifest": "docs/forge/evidence/R17-inputs.sha256",
+        "entry_count": 33,
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "A2_R9_HW2_SHA",
+      "status": "PASS",
+      "summary": "R9 zip and HW2.json SHA-256 match baseline",
+      "evidence": {
+        "r9_zip": {
+          "path": "deliverables/r9/props/1215_R9_1170-3.zip",
+          "exists": true,
+          "actual": "bfaa24bc56ca75897585894bbce0ac5cf8f72619150823f7f4adcb0209ee8537",
+          "expected": "bfaa24bc56ca75897585894bbce0ac5cf8f72619150823f7f4adcb0209ee8537",
+          "match": true
+        },
+        "hw2_json": {
+          "path": "deliverables/r11/hw2/physics/HW2.json",
+          "exists": true,
+          "actual": "e5213b57af53d8ff954bd97c4c6d0ff7f026f6e843517c5b3c31e74f5327b2bb",
+          "expected": "e5213b57af53d8ff954bd97c4c6d0ff7f026f6e843517c5b3c31e74f5327b2bb",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "A3_LLVM_INTACT",
+      "status": "PASS",
+      "summary": "libLLVM.so.22.1 & 23.1 intact (>100 MiB)",
+      "evidence": {
+        "libLLVM.so.22.1": {
+          "path": "envs/gz/lib/libLLVM.so.22.1",
+          "exists": true,
+          "size_bytes": 195933536,
+          "size_mib": 186.86,
+          "gt_100_mib": true
+        },
+        "libLLVM.so.23.1": {
+          "path": "envs/gz/lib/libLLVM.so.23.1",
+          "exists": true,
+          "size_bytes": 197083240,
+          "size_mib": 187.95,
+          "gt_100_mib": true
+        }
+      }
+    },
+    {
+      "id": "A4_DIR_ISOLATION",
+      "status": "PASS",
+      "summary": "scanned 22 python files; zero isolation violations",
+      "evidence": {
+        "scanned_files": 22,
+        "violations": []
+      }
+    },
+    {
+      "id": "STATIC_R7_AVIONICS_TRUTH_FREE",
+      "status": "PASS",
+      "summary": "checked 4 avionics modules; zero truth leaks",
+      "evidence": {
+        "checked_files": [
+          "atmo_r35/avionics/stm32_node.py",
+          "atmo_r35/avionics/jetson_node.py",
+          "atmo_r35/avionics/link.py",
+          "atmo_r35/avionics/sensors.py"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "id": "B1_DT_1200HZ",
+      "status": "PASS",
+      "summary": "checked 53 runs",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "B2_NO_BASE_FORCE",
+      "status": "PASS",
+      "summary": "checked 53 runs + static AST",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "B3_REAL_GRAVITY_SCALES",
+      "status": "PASS",
+      "summary": "checked 53 runs",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "B4_FINITE_DATA",
+      "status": "PASS",
+      "summary": "checked 53 runs (JSON + raw.csv.gz)",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "B5_WALL_LOAD_SCOPE",
+      "status": "PASS",
+      "summary": "checked 27 climb run(s)",
+      "evidence": {
+        "climb_runs": 27,
+        "errors": []
+      }
+    },
+    {
+      "id": "D1_CORE_METRICS_SCHEMA",
+      "status": "PASS",
+      "summary": "climb=27, obstacle=26",
+      "evidence": {
+        "climb_runs": 27,
+        "obstacle_runs": 26,
+        "errors": []
+      }
+    },
+    {
+      "id": "C5_TMP_CLEANED",
+      "status": "PASS",
+      "summary": "/dev/shm/r35_vid_tmp absent (clean)",
+      "evidence": {
+        "tmp_dir": "/dev/shm/r35_vid_tmp",
+        "exists": false
+      }
+    },
+    {
+      "id": "C1_VIDEO_EXISTS_SIZE",
+      "status": "PASS",
+      "summary": "total_mp4=1.786 MiB (limit 5.0 MiB)",
+      "evidence": {
+        "total_mp4_bytes": 1872588,
+        "video_meta_bytes": 369727,
+        "errors": []
+      }
+    },
+    {
+      "id": "C2_FFPROBE_VALID",
+      "status": "PASS",
+      "summary": "ffprobe checks passed",
+      "evidence": {
+        "streams": {
+          "wall_climb": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 432,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "25/2",
+            "nb_frames": "150",
+            "nb_read_frames": "150"
+          },
+          "obstacle": {
+            "codec_name": "h264",
+            "width": 768,
+            "height": 432,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "10/1",
+            "nb_frames": "211",
+            "nb_read_frames": "211"
+          }
+        },
+        "errors": []
+      }
+    },
+    {
+      "id": "C3_ZERO_DIFF_ISOLATION",
+      "status": "PASS",
+      "summary": "zero-diff isolation verified",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "C4_FRAME_PARITY",
+      "status": "PASS",
+      "summary": "verified 24 sampled panel-frames",
+      "evidence": {
+        "checked_samples": 24,
+        "errors": []
+      }
+    }
+  ],
+  "failed_assertions": [],
+  "observed_only": {
+    "static_audit_warnings": [
+      {
+        "code": "GUST_STRESS_BRANCH",
+        "file": "atmo_r35/multiscene/builder.py:567",
+        "detail": "Controlled gust_stress branch writes xfrc_applied[self.base, :3] (prohibited in obstacle_scan.py)."
+      },
+      {
+        "code": "ZERO_BEFORE_ASSERT",
+        "file": "atmo_r35/multiscene/builder.py:573",
+        "detail": "xfrc_applied[self.base, :] is zeroed BEFORE asserting xfrc_b == 0.0; prefer asserting first like plant.py."
+      }
+    ],
+    "dr_scale_overrides": [
+      {
+        "run": "obs_ditch_harsh_s3500",
+        "level": "harsh",
+        "mass_scale": 1.0378339119739122,
+        "thrust_scale": 0.9567606446581745,
+        "friction_scale": 0.9538684307520074
+      },
+      {
+        "run": "obs_ditch_harsh_s3501",
+        "level": "harsh",
+        "mass_scale": 1.0053389575970266,
+        "thrust_scale": 0.9681952683929835,
+        "friction_scale": 0.9324460303022356
+      },
+      {
+        "run": "obs_ditch_harsh_s3502",
+        "level": "harsh",
+        "mass_scale": 1.0245208070639948,
+        "thrust_scale": 1.013976960867458,
+        "friction_scale": 0.7812399439114417
+      },
+      {
+        "run": "obs_mixed_harsh_s3500",
+        "level": "harsh",
+        "mass_scale": 1.0014956442059508,
+        "thrust_scale": 0.9501572055958784,
+        "friction_scale": 0.786915886880271
+      },
+      {
+        "run": "obs_mixed_harsh_s3501",
+        "level": "harsh",
+        "mass_scale": 0.9827383810233725,
+        "thrust_scale": 0.9100022766120907,
+        "friction_scale": 0.9295014713543297
+      },
+      {
+        "run": "obs_mixed_harsh_s3502",
+        "level": "harsh",
+        "mass_scale": 0.9921728760249588,
+        "thrust_scale": 0.9934942588258048,
+        "friction_scale": 1.1032782741841385
+      },
+      {
+        "run": "obs_ramp_harsh_s3500",
+        "level": "harsh",
+        "mass_scale": 1.0243040460822381,
+        "thrust_scale": 1.0474936016496221,
+        "friction_scale": 0.9324337433584836
+      },
+      {
+        "run": "obs_ramp_harsh_s3501",
+        "level": "harsh",
+        "mass_scale": 1.0607693540525156,
+        "thrust_scale": 0.9482446271789374,
+        "friction_scale": 1.0305289607438413
+      },
+      {
+        "run": "obs_ramp_harsh_s3502",
+        "level": "harsh",
+        "mass_scale": 1.030670373077938,
+        "thrust_scale": 0.9422245170097543,
+        "friction_scale": 0.8783124283506983
+      },
+      {
+        "run": "obs_stairs_40_harsh_s3500",
+        "level": "harsh",
+        "mass_scale": 0.9394316808105331,
+        "thrust_scale": 1.0180795384366854,
+        "friction_scale": 0.8506153467081761
+      },
+      {
+        "run": "obs_stairs_40_harsh_s3501",
+        "level": "harsh",
+        "mass_scale": 0.9327026621337703,
+        "thrust_scale": 0.9209498442485683,
+        "friction_scale": 0.8187221893789498
+      },
+      {
+        "run": "obs_stairs_40_harsh_s3502",
+        "level": "harsh",
+        "mass_scale": 0.9460355851491971,
+        "thrust_scale": 0.9361416786022556,
+        "friction_scale": 0.9866051901330908
+      }
+    ],
+    "oracle_runs": [
+      {
+        "run": "climb_broadside_back_static_90",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev070_45",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev070_45_fast",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev070_60",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev070_75",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev070_80",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev100_90_e094",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev100_90_e095",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev100_90_noswing",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev100_90_soc095",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_rev100_90_swing",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_stock_15",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_stock_20",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_stock_30",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_broadside_stock_40",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      },
+      {
+        "run": "climb_pos_prop_10p00",
+        "oracle": true,
+        "oracle_signals": [
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_pos_prop_12p00",
+        "oracle": true,
+        "oracle_signals": [
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_pos_prop_15p00",
+        "oracle": true,
+        "oracle_signals": [
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_pos_prop_17p00_fail",
+        "oracle": true,
+        "oracle_signals": [
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_rev_e100_12p00_rate1p5",
+        "oracle": true,
+        "oracle_signals": [
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_rev_e100_12p00_rate5p8",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth",
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_rev_e100_15p00_diff",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth",
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_rev_e100_19p00",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth",
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_rev_e70_12p00",
+        "oracle": true,
+        "oracle_signals": [
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_rev_e70_14p00",
+        "oracle": true,
+        "oracle_signals": [
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_rev_e70_17p00_fail",
+        "oracle": true,
+        "oracle_signals": [
+          "wall_load"
+        ]
+      },
+      {
+        "run": "climb_wall90_psi0_hold",
+        "oracle": true,
+        "oracle_signals": [
+          "xmat_truth",
+          "gyro_truth"
+        ]
+      }
+    ],
+    "climb_observed": [
+      {
+        "run": "climb_broadside_back_static_90",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 90.26031985262763,
+        "peak_roll_err_deg": 90.33220383779171,
+        "max_rollback_m": 0.06583233174283443,
+        "v_early_mps": -0.00859976375650193,
+        "v_mid_mps": -0.008037844561082011,
+        "v_late_mps": -0.008052207324440529,
+        "late_mid_ratio": 1.0017868923999924,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev070_45",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 90.32016293715694,
+        "peak_roll_err_deg": 90.32386518276854,
+        "max_rollback_m": 1.7377960198849962e-05,
+        "v_early_mps": 0.012228021469598387,
+        "v_mid_mps": 0.007098784453763988,
+        "v_late_mps": 0.00710996510494761,
+        "late_mid_ratio": 1.0015750092507307,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev070_45_fast",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 143.98704390904376,
+        "peak_roll_err_deg": 178.3948998809633,
+        "max_rollback_m": 3.4181001340397,
+        "v_early_mps": 0.036468883355220076,
+        "v_mid_mps": 0.17411071718824994,
+        "v_late_mps": -2.365482129752379,
+        "late_mid_ratio": -13.586079983777221,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev070_60",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 155.53894552218935,
+        "peak_roll_err_deg": 179.9937524678352,
+        "max_rollback_m": 13.930458564766376,
+        "v_early_mps": 0.3367228442312107,
+        "v_mid_mps": -4.954429873990187,
+        "v_late_mps": -5.240253398892346,
+        "late_mid_ratio": 1.057690497629743,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev070_75",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 121.36880240116574,
+        "peak_roll_err_deg": 179.598674109148,
+        "max_rollback_m": 9.104534912308957,
+        "v_early_mps": -2.8312069031039293,
+        "v_mid_mps": -1.1010546086428046,
+        "v_late_mps": -2.7371959829776644,
+        "late_mid_ratio": 2.485976591435025,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev070_80",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 90.68757991367372,
+        "peak_roll_err_deg": 179.99837321928214,
+        "max_rollback_m": 5.157875151222591,
+        "v_early_mps": -2.922475591883578,
+        "v_mid_mps": -0.2548935098892025,
+        "v_late_mps": -0.5620641876260484,
+        "late_mid_ratio": 2.2050941503782,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev100_90_e094",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 171.386567569185,
+        "peak_roll_err_deg": 179.98809552557097,
+        "max_rollback_m": 3.8204891497978473,
+        "v_early_mps": -2.48199383229926,
+        "v_mid_mps": 0.3227399346575166,
+        "v_late_mps": 0.09391851336414864,
+        "late_mid_ratio": 0.2910036945499557,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev100_90_e095",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 172.72556621687983,
+        "peak_roll_err_deg": 179.9902666151401,
+        "max_rollback_m": 3.807593807660329,
+        "v_early_mps": -2.3847595141474645,
+        "v_mid_mps": 0.4287503250707389,
+        "v_late_mps": -0.3113458720529072,
+        "late_mid_ratio": -0.7261705795827413,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev100_90_noswing",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 128.33185006087425,
+        "peak_roll_err_deg": 179.9641509753543,
+        "max_rollback_m": 3.959324841062157,
+        "v_early_mps": -2.533570935880675,
+        "v_mid_mps": -0.03487105790640924,
+        "v_late_mps": 0.060904126577780215,
+        "late_mid_ratio": -1.7465523053886511,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev100_90_soc095",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 148.13699337107016,
+        "peak_roll_err_deg": 179.9997876350679,
+        "max_rollback_m": 3.911193263137026,
+        "v_early_mps": -2.316211254097467,
+        "v_mid_mps": 0.13158683705503565,
+        "v_late_mps": -0.34130631832434805,
+        "late_mid_ratio": -2.59377249246897,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_rev100_90_swing",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 177.27238405055502,
+        "peak_roll_err_deg": 179.97187871952613,
+        "max_rollback_m": 3.948770959820735,
+        "v_early_mps": -2.496766846168277,
+        "v_mid_mps": -0.07459689140322247,
+        "v_late_mps": 0.0395246984517986,
+        "late_mid_ratio": -0.5298437737593339,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_stock_15",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 90.00055406247647,
+        "peak_roll_err_deg": 90.00390084614195,
+        "max_rollback_m": 0.0,
+        "v_early_mps": 0.003569889494003326,
+        "v_mid_mps": 0.0024533491985483744,
+        "v_late_mps": 0.002480138606518536,
+        "late_mid_ratio": 1.0109195250256313,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_stock_20",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 90.00144445052969,
+        "peak_roll_err_deg": 90.0043943420687,
+        "max_rollback_m": 1.5613576289652542e-06,
+        "v_early_mps": 0.006199066702482431,
+        "v_mid_mps": 0.004103096190936126,
+        "v_late_mps": 0.004102394161611248,
+        "late_mid_ratio": 0.9998289025428094,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_stock_30",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 90.00034250927966,
+        "peak_roll_err_deg": 90.00405125082517,
+        "max_rollback_m": 5.51411415283809e-06,
+        "v_early_mps": 0.007815907489887421,
+        "v_mid_mps": 0.0042212137144107984,
+        "v_late_mps": 0.004205150520349429,
+        "late_mid_ratio": 0.9961946503664263,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_broadside_stock_40",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 90.00000763555927,
+        "peak_roll_err_deg": 90.00406716708936,
+        "max_rollback_m": 1.0951322916508133e-05,
+        "v_early_mps": 0.016869993451620255,
+        "v_mid_mps": 0.006325043374715425,
+        "v_late_mps": 0.006696687347398734,
+        "late_mid_ratio": 1.0587575374058251,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_pos_prop_10p00",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 9.940653790403813,
+        "peak_roll_err_deg": 9.754712502144315,
+        "max_rollback_m": 0.0027949949172523247,
+        "v_early_mps": 0.026655593056643244,
+        "v_mid_mps": 0.030849870419177947,
+        "v_late_mps": 0.030878720662526282,
+        "late_mid_ratio": 1.000935181994489,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_pos_prop_12p00",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 13.733031889352576,
+        "peak_roll_err_deg": 17.659035652397773,
+        "max_rollback_m": 0.005843855134808562,
+        "v_early_mps": 0.01301445089954199,
+        "v_mid_mps": 0.014650167629634158,
+        "v_late_mps": 0.013749858802912114,
+        "late_mid_ratio": 0.9385461757515381,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_pos_prop_15p00",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 19.86433451997321,
+        "peak_roll_err_deg": 33.66250344948561,
+        "max_rollback_m": 0.002438469978557789,
+        "v_early_mps": 0.004253233024173797,
+        "v_mid_mps": 0.005171390262782037,
+        "v_late_mps": 0.005292943808663872,
+        "late_mid_ratio": 1.0235050034333404,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_pos_prop_17p00_fail",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 19.864820233871427,
+        "peak_roll_err_deg": 33.81446951603291,
+        "max_rollback_m": 0.0057764490370222354,
+        "v_early_mps": -0.0009919449870695895,
+        "v_mid_mps": 0.0006548473687944027,
+        "v_late_mps": 0.0007619841885914915,
+        "late_mid_ratio": 1.1636057880087867,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_rev_e100_12p00_rate1p5",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 16.491401943103487,
+        "peak_roll_err_deg": 17.318904580492724,
+        "max_rollback_m": 0.01607297311680611,
+        "v_early_mps": 0.005958066030890939,
+        "v_mid_mps": 0.011929905711393051,
+        "v_late_mps": 0.011610013584931238,
+        "late_mid_ratio": 0.9731856953273054,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_rev_e100_12p00_rate5p8",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 17.106814223011998,
+        "peak_roll_err_deg": 18.664014535298872,
+        "max_rollback_m": 0.011580882831160988,
+        "v_early_mps": 0.015595656512854321,
+        "v_mid_mps": 0.02060074322009453,
+        "v_late_mps": 0.020296543578007257,
+        "late_mid_ratio": 0.9852335598363,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_rev_e100_15p00_diff",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 21.25039443940672,
+        "peak_roll_err_deg": 28.838780976408675,
+        "max_rollback_m": 0.017696789950158776,
+        "v_early_mps": 0.006081757684116948,
+        "v_mid_mps": 0.011642635760235212,
+        "v_late_mps": 0.011474612128832629,
+        "late_mid_ratio": 0.9855682480442738,
+        "motor_gt_65A_warning": true,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_rev_e100_19p00",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 23.757792314200945,
+        "peak_roll_err_deg": 37.23715620219309,
+        "max_rollback_m": 0.02731325549142616,
+        "v_early_mps": -0.002235985035922011,
+        "v_mid_mps": 0.004327216736039566,
+        "v_late_mps": 0.004203316603511018,
+        "late_mid_ratio": 0.971367245948964,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_rev_e70_12p00",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 16.612367440127237,
+        "peak_roll_err_deg": 17.614656777408864,
+        "max_rollback_m": 0.015761001128620666,
+        "v_early_mps": 0.007327608785925654,
+        "v_mid_mps": 0.012072397743459497,
+        "v_late_mps": 0.0118691116310413,
+        "late_mid_ratio": 0.9831610822689857,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_rev_e70_14p00",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 22.796066014889576,
+        "peak_roll_err_deg": 33.909355180575865,
+        "max_rollback_m": 0.026199474558140423,
+        "v_early_mps": -0.0011962823456772493,
+        "v_mid_mps": 0.005295776756404876,
+        "v_late_mps": 0.0052083467677834895,
+        "late_mid_ratio": 0.9834906204239736,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_rev_e70_17p00_fail",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 25.32576387611555,
+        "peak_roll_err_deg": 43.47314821795049,
+        "max_rollback_m": 0.027412653062322878,
+        "v_early_mps": -0.005147187930282483,
+        "v_mid_mps": 0.0028468539411682496,
+        "v_late_mps": 0.0027955277997504563,
+        "late_mid_ratio": 0.9819709256328301,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      },
+      {
+        "run": "climb_wall90_psi0_hold",
+        "strict_10s_pass": false,
+        "peak_head_err_deg": 9.031695562534876,
+        "peak_roll_err_deg": 9.203935356837887,
+        "max_rollback_m": 3.5663245180388414,
+        "v_early_mps": -2.6578079221402615,
+        "v_mid_mps": 0.00028331501835001787,
+        "v_late_mps": -3.633664977039734e-05,
+        "late_mid_ratio": -0.12825528975490347,
+        "motor_gt_65A_warning": false,
+        "esc_conservative_warning": false
+      }
+    ],
+    "obstacle_observed": [
+      {
+        "run": "obs_asym_bump_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": false,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_curb_80_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_ditch_harsh_s3500",
+        "level": "harsh",
+        "goal_ok": false,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_ditch_harsh_s3501",
+        "level": "harsh",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_ditch_harsh_s3502",
+        "level": "harsh",
+        "goal_ok": false,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_ditch_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_ditch_ramp_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_hill_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_mixed_harsh_s3500",
+        "level": "harsh",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 30,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_mixed_harsh_s3501",
+        "level": "harsh",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_mixed_harsh_s3502",
+        "level": "harsh",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_mixed_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_ramp_harsh_s3500",
+        "level": "harsh",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 1,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_ramp_harsh_s3501",
+        "level": "harsh",
+        "goal_ok": false,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_ramp_harsh_s3502",
+        "level": "harsh",
+        "goal_ok": false,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_ramp_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_rocks_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_rocky_ramp_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_roll_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": false,
+        "motor_gt_65A_warning": false,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_speed_bumps_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_stairs_20_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_stairs_40_harsh_s3500",
+        "level": "harsh",
+        "goal_ok": false,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_stairs_40_harsh_s3501",
+        "level": "harsh",
+        "goal_ok": false,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_stairs_40_harsh_s3502",
+        "level": "harsh",
+        "goal_ok": false,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": false
+      },
+      {
+        "run": "obs_stairs_40_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      },
+      {
+        "run": "obs_wall_obstacle_approach_nominal",
+        "level": "nominal",
+        "goal_ok": true,
+        "no_flip": true,
+        "nonwheel_events": 0,
+        "esc_gt_65A_warning": true,
+        "motor_gt_65A_warning": true,
+        "strict_pass": true
+      }
+    ],
+    "df_avail_gib": 27.737,
+    "video_total_with_meta_mib": 2.1384,
+    "video_total_mp4_mib": 1.7858
+  }
+}

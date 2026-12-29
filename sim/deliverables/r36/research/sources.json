@@ -1,0 +1,432 @@
+[
+  {
+    "id": "barn_2020",
+    "topic": "dyn_avoid",
+    "title": "Benchmarking Metric Ground Navigation",
+    "authors_or_org": "Daniel Perille, Abigail Truong, Xuesu Xiao, Peter Stone (UT Austin)",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2008.13315",
+    "key_takeaways": "提出 BARN 数据集（300 个由元胞自动机生成并按难度指标排序的狭窄/杂乱地面导航环境），建立标准化地面度量导航评测协议与难度量化指标；构成 ICRA BARN Challenge 的基础。",
+    "verified_via_search": true
+  },
+  {
+    "id": "dynabarn_2022",
+    "topic": "dyn_avoid",
+    "title": "DynaBARN: Benchmarking Metric Ground Navigation in Dynamic Environments",
+    "authors_or_org": "Anirudh Nair, Fulin Jiang, Kang Hou, Zifan Xu, Shuozhe Li, Xuesu Xiao, Peter Stone (IEEE SSRR 2022, pp. 347-352)",
+    "year": 2022,
+    "url": "https://github.com/aninair1905/DynaBARN",
+    "key_takeaways": "扩展 BARN 至 60 个动态 Gazebo 场景（Jackal UGV），通过速度/加减速/平滑度 motion profiles 而非单一运动模型量化难度；定义 SR/CR/TTG 指标（单次轻碰即判失败）。实测简单/中等场景 DWA 成功率约 TEB 两倍，困难场景 TEB 接近 0% 而 DWA 约 17%。",
+    "verified_via_search": true
+  },
+  {
+    "id": "arena_bench_2022",
+    "topic": "dyn_avoid",
+    "title": "Arena-Bench: A Benchmarking Suite for Obstacle Avoidance Approaches in Highly Dynamic Environments",
+    "authors_or_org": "Linh Kästner et al. (TU Berlin, IEEE RA-L 2022)",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2206.05728",
+    "key_takeaways": "统一对比模型规划器（DWA/TEB/MPC）与学习规划器（CADRL/ROSnav DRL）在 Pedsim 社会力动态行人环境中的表现；提供安全（碰撞率、最小间距、违规时长）、效率（成功率、时间、路径长度、均速）、鲁棒性（超时/冻结/恢复）与平滑度（线/角加速度、jerk）四大类指标。",
+    "verified_via_search": true
+  },
+  {
+    "id": "spl_eval_2018",
+    "topic": "dyn_avoid",
+    "title": "On Evaluation of Embodied Navigation Agents",
+    "authors_or_org": "Peter Anderson, Angel X. Chang, Devendra Singh Chaplot, Alexey Dosovitskiy, Saurabh Gupta, Vladlen Koltun, Jana Kosecka, Jitendra Malik, Roozbeh Mottaghi, Manolis Savva, Amir R. Zamir",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1807.06757",
+    "key_takeaways": "确立具身导航评测共识规范，正式提出 SPL（Success weighted by Path Length）指标，同时衡量成功抵达率与相对最短路径的效率，避免仅看 SR 忽略绕远/徘徊行为。",
+    "verified_via_search": true
+  },
+  {
+    "id": "socnavbench_2021",
+    "topic": "dyn_avoid",
+    "title": "SocNavBench: A Grounded Simulation Testing Framework for Evaluating Social Navigation",
+    "authors_or_org": "Abhijat Biswas et al.",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2103.00047",
+    "key_takeaways": "基于真实行人轨迹数据集（ETH/UCY）构建的社交导航仿真评测框架，结合照片级逼真渲染与标准化定量指标，强调真实非匀速/交互式行人运动分布。",
+    "verified_via_search": true
+  },
+  {
+    "id": "socialgym_2021",
+    "topic": "dyn_avoid",
+    "title": "SOCIALGYM: A Framework for Benchmarking Social Robot Navigation",
+    "authors_or_org": "Jarrett Holtz, Joydeep Biswas (UT Austin)",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2109.11011",
+    "key_takeaways": "轻量 2D 社交导航仿真框架，将原始感知抽象为激光雷达扫描与行人检测级局部观测，适合高效训练与公平对比强化学习/模仿学习与经典局部规划器。",
+    "verified_via_search": true
+  },
+  {
+    "id": "flightmare_2020",
+    "topic": "dyn_avoid",
+    "title": "Flightmare: A Flexible Quadrotor Simulator",
+    "authors_or_org": "Yunlong Song, Selim Naji, Elia Kaufmann, Antonio Loquercio, Davide Scaramuzza (RPG-UZH, CoRL 2020)",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2009.00563",
+    "key_takeaways": "解耦物理引擎与 Unity 渲染引擎的四旋翼高速仿真器；物理仿真可达 200,000 Hz、渲染可达 230 Hz，支持大规模并行 RL 训练与视觉/深度避障评测。",
+    "verified_via_search": true
+  },
+  {
+    "id": "agilicious_2022",
+    "topic": "dyn_avoid",
+    "title": "Agilicious: Open-Source and Open-Hardware Agile Quadrotor for Vision-Based Flight",
+    "authors_or_org": "Philipp Foehn et al. (RPG-UZH, Science Robotics 2022)",
+    "year": 2022,
+    "url": "https://github.com/uzh-rpg/agilicious",
+    "key_takeaways": "面向敏捷自主飞行的开源软硬件协同框架，集成板端 GPU 推理、NMPC 与神经网络控制栈，验证嵌入式算力预算下模型/学习双范式的高频闭环。",
+    "verified_via_search": true
+  },
+  {
+    "id": "agile_wild_2021",
+    "topic": "dyn_avoid",
+    "title": "Learning High-Speed Flight in the Wild",
+    "authors_or_org": "Antonio Loquercio, Elia Kaufmann, René Ranftl, Matthias Müller, Vladlen Koltun, Davide Scaramuzza (RPG-UZH, Science Robotics 2021)",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2110.05113",
+    "key_takeaways": "通过特权教师学习在仿真中训练端到端深度感知-控制策略，仅依靠板载传感与算力零样本迁移至森林等复杂未知场景高速避障，绕过传统建图-规划管线。",
+    "verified_via_search": true
+  },
+  {
+    "id": "fast_planner_2019",
+    "topic": "dyn_avoid",
+    "title": "Robust and Efficient Quadrotor Trajectory Generation for Fast Autonomous Flight",
+    "authors_or_org": "Boyu Zhou, Fei Gao, Luqi Wang, Chuhao Liu, Shaojie Shen (HKUST, IEEE RA-L 2019)",
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1907.01531",
+    "key_takeaways": "经典 Fast-Planner 框架：动力学前端搜索 + 基于 ESDF 梯度与凸包性的 B 样条优化 + 迭代时间调整。据 EGO-Planner 论文表 III 对比，其 ESDF 更新约 4.01 ms、规划约 3.29 ms，合计 7.30 ms。",
+    "verified_via_search": true
+  },
+  {
+    "id": "ego_planner_2020",
+    "topic": "dyn_avoid",
+    "title": "EGO-Planner: An ESDF-free Gradient-based Local Planner for Quadrotors",
+    "authors_or_org": "Xin Zhou, Zhepei Wang, Hongkai Ye, Chao Xu, Fei Gao (ZJU FAST Lab, IEEE RA-L 2020/2021)",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2008.08835",
+    "key_takeaways": "完全去除 ESDF 构建开销（t_ESDF=0 ms），通过碰撞段与无碰撞引导路径对比提取梯度斥力；论文表 III 显示规划耗时平均 0.81 ms（相对 Fast-Planner 7.30 ms 约提速 9 倍）。",
+    "verified_via_search": true
+  },
+  {
+    "id": "ego_swarm_2021",
+    "topic": "dyn_avoid",
+    "title": "EGO-Swarm: A Fully Autonomous and Decentralized Quadrotor Swarm System in Cluttered Environments",
+    "authors_or_org": "Xin Zhou, Jiangchao Zhu, Hongyu Zhou, Chao Xu, Fei Gao (ZJU FAST Lab, ICRA 2021)",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2011.04183",
+    "key_takeaways": "将 ESDF-free 梯度规划扩展到分布式多机避障，仅依靠板端深度相机与轻量轨迹广播在杂乱环境中实现毫秒级重规划（DOI: 10.1109/ICRA48506.2021.9561902）。",
+    "verified_via_search": true
+  },
+  {
+    "id": "swarm_wild_2022",
+    "topic": "dyn_avoid",
+    "title": "Swarm of micro flying robots in the wild",
+    "authors_or_org": "Xin Zhou et al. (ZJU FAST Lab, Science Robotics 2022)",
+    "year": 2022,
+    "url": "https://doi.org/10.1126/scirobotics.abm5954",
+    "key_takeaways": "EGO-Planner v2 体系在微型无人机集群上的野外部署，结合 MINCO 轨迹表示在 GPS 拒止密林环境中全机载自主避障与协同编队。",
+    "verified_via_search": true
+  },
+  {
+    "id": "minco_gcopter_2022",
+    "topic": "dyn_avoid",
+    "title": "Geometrically Constrained Trajectory Optimization for Multicopters",
+    "authors_or_org": "Zhepei Wang, Xin Zhou, Chao Xu, Fei Gao (ZJU FAST Lab, IEEE T-RO 2022, vol. 38, no. 5, pp. 3259-3278)",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2103.00190",
+    "key_takeaways": "提出 MINCO（最小控制代价轨迹表示）与 GCOPTER 框架，用稀疏中间航点与时间分配线性复杂度参数化连续轨迹，经平滑映射消除几何约束，将复杂约束优化转为高效无约束优化。",
+    "verified_via_search": true
+  },
+  {
+    "id": "mader_2020",
+    "topic": "dyn_avoid",
+    "title": "MADER: Trajectory Planner in Multi-Agent and Dynamic Environments",
+    "authors_or_org": "Jesus Tordesillas, Jonathan P. How (MIT ACL)",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2010.11061",
+    "key_takeaways": "3D 分布式异步动态避障规划器，采用 MINVO 基（比 Bernstein/B 样条更紧的外包单纯形）构造分离超平面约束，可同时处理静态障碍、不可预测动态障碍与其他智能体。",
+    "verified_via_search": true
+  },
+  {
+    "id": "rmader_2023",
+    "topic": "dyn_avoid",
+    "title": "Robust MADER: Decentralized and Asynchronous Multiagent Trajectory Planner Robust to Communication Delay",
+    "authors_or_org": "Kota Kondo, Jesus Tordesillas, Parker C. Lusk, et al. (MIT ACL, IEEE RA-L 2023)",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2209.13667",
+    "key_takeaways": "引入 Delay Check 步骤、两阶段轨迹发布与轨迹备份校验机制，在通信延迟下实现仿真/实验 100% 无碰撞成功率（对比异步基线约 83%）。",
+    "verified_via_search": true
+  },
+  {
+    "id": "faster_2021",
+    "topic": "dyn_avoid",
+    "title": "FASTER: Fast and Safe Trajectory Planner for Navigation in Unknown Environments",
+    "authors_or_org": "Jesus Tordesillas, Brett T. Lopez, Michael Everett, Jonathan P. How (MIT/JPL, IEEE T-RO 2021)",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2001.04420",
+    "key_takeaways": "允许轨迹同时规划于已知自由空间与未知空间，但在每个重规划周期始终维护一条位于已知自由空间的安全备份轨迹，以 MIQP 保证高速（最高 7.8 m/s）与递归安全性。",
+    "verified_via_search": true
+  },
+  {
+    "id": "tare_2021",
+    "topic": "dyn_avoid",
+    "title": "TARE: A Hierarchical Framework for Efficiently Exploring Complex 3D Environments",
+    "authors_or_org": "Chao Cao, Hongbiao Zhu, Howie Choset, Ji Zhang (CMU, RSS 2021 Best Paper & Best System Paper)",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2103.00050",
+    "key_takeaways": "分层 3D 自主探索框架：局部稠密规划保证精细避障，全局稀疏表征提速覆盖；相比基线探索体积效率提升约 80%、计算耗时降至一半以下。",
+    "verified_via_search": true
+  },
+  {
+    "id": "cadrl_2017",
+    "topic": "dyn_avoid",
+    "title": "Decentralized Non-communicating Multiagent Collision Avoidance with Deep Reinforcement Learning",
+    "authors_or_org": "Yu Fan Chen, Miao Liu, Michael Everett, Jonathan P. How (MIT ACL, ICRA 2017)",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1609.07845",
+    "key_takeaways": "CADRL 奠基之作，在无通信去中心化多智能体避障中用深度值网络预测合作/非合作运动避碰决策。",
+    "verified_via_search": true
+  },
+  {
+    "id": "ga3c_cadrl_2018",
+    "topic": "dyn_avoid",
+    "title": "Motion Planning Among Dynamic, Decision-Making Agents with Deep Reinforcement Learning",
+    "authors_or_org": "Michael Everett, Yu Fan Chen, Jonathan P. How (MIT ACL, IROS 2018)",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1805.01956",
+    "key_takeaways": "GA3C-CADRL 引入 LSTM 处理可变数量的周围动态障碍/智能体，并通过异步并行强化学习加速训练，避免固定邻域维度限制。",
+    "verified_via_search": true
+  },
+  {
+    "id": "cbf_qp_2017",
+    "topic": "dyn_avoid",
+    "title": "Control Barrier Function Based Quadratic Programs for Safety Critical Systems",
+    "authors_or_org": "Aaron D. Ames, Xiangru Xu, Jessy W. Grizzle, Paulo Tabuada (IEEE TAC 2017)",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1609.06408",
+    "key_takeaways": "建立安全关键控制核心范式：将 CBF 安全前向不变性约束与 CLF 稳定性能目标统一进实时二次规划（QP），实现低延迟安全滤波器。",
+    "verified_via_search": true
+  },
+  {
+    "id": "dhocbf_2024",
+    "topic": "dyn_avoid",
+    "title": "Safety-Critical Planning and Control for Dynamic Obstacle Avoidance Using Control Barrier Functions",
+    "authors_or_org": "Liu et al. (2024)",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2403.19122",
+    "key_takeaways": "面向非完整机器人动态避障的离散时间高阶 CBF（DHOCBF），基于栅格地图凸多面体构造约束，摆脱对解析障碍边界方程的强依赖并解决相对阶 > 1 问题。",
+    "verified_via_search": true
+  },
+  {
+    "id": "tvcbf_2023",
+    "topic": "dyn_avoid",
+    "title": "Differentiable Optimization Based Time-Varying Control Barrier Functions for Dynamic Obstacle Avoidance",
+    "authors_or_org": "Dai et al. (2023)",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2309.17226",
+    "key_takeaways": "利用可微优化系统构造时变 CBF（TVCBF），支持任意凸几何动态障碍避障并考虑执行器限制与测量噪声。",
+    "verified_via_search": true
+  },
+  {
+    "id": "cbfkit_mppi_2024",
+    "topic": "dyn_avoid",
+    "title": "Model Predictive Path Integral Methods with Reach-Avoid Tasks and Control Barrier Functions",
+    "authors_or_org": "CBFkit Authors (2024)",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2407.13693",
+    "key_takeaways": "开源 Python/ROS2/JAX 工具箱 CBFkit，将 MPPI 采样优化与 Reach-Avoid 目标及 CBF 安全滤波器结合，支持动态障碍不确定性下的实时安全控制。",
+    "verified_via_search": true
+  },
+  {
+    "id": "br_mppi_2025",
+    "topic": "dyn_avoid",
+    "title": "BR-MPPI: Barrier-Rate Guided MPPI for Enforcing Multiple Inequality Constraints with Learned Signed Distance Fields",
+    "authors_or_org": "Taekyung Kim et al. (2025)",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.07325",
+    "key_takeaways": "将 CBF 类不等式约束改写为带自适应 barrier-rate 参数的等式流形投影，直接嵌入 MPPI 采样分布与 SDF 评估，克服狭窄动态场景采样稀疏（sample starvation）并支持 >=100 Hz 实时运行。",
+    "verified_via_search": true
+  },
+  {
+    "id": "hytaq_2013",
+    "topic": "amphibious",
+    "title": "Design and experimental validation of HyTAQ, a Hybrid Terrestrial and Aerial Quadrotor",
+    "authors_or_org": "Arash Kalantari, Matthew Spenko (IIT, ICRA 2013)",
+    "year": 2013,
+    "url": "https://doi.org/10.1109/ICRA.2013.6631208",
+    "key_takeaways": "经典陆空混合构型开创性工作：固定四旋翼置于被动滚动圆柱笼内，利用推力实现地面滚动显著降低巡航能耗，遇障起飞越障；对应期刊版 IEEE T-RO 2014 (DOI: 10.1109/TRO.2014.2337555)。",
+    "verified_via_search": true
+  },
+  {
+    "id": "m4_2023",
+    "topic": "amphibious",
+    "title": "Multi-Modal Mobility Morphobot (M4) with appendage repurposing for locomotion plasticity enhancement",
+    "authors_or_org": "Eric Sihite, Arash Kalantari, Reza Nemovi, Alireza Ramezani, Morteza Gharib (Caltech/JPL/Northeastern, Nature Communications 2023)",
+    "year": 2023,
+    "url": "https://doi.org/10.1038/s41467-023-39018-y",
+    "key_takeaways": "通过附肢复用（推进涵道兼作车轮/腿部）实现飞行、滚动、行走等多模态运动可塑性；但传统 M4 需完全着陆后再变形，在起伏障碍地面易受机械卡阻。",
+    "verified_via_search": true
+  },
+  {
+    "id": "atmo_2025",
+    "topic": "amphibious",
+    "title": "ATMO: An Aerially Transforming Morphobot for Dynamic Ground-Aerial Transition",
+    "authors_or_org": "Ioannis Mandralis, Reza Nemovi, Alireza Ramezani, Richard M. Murray, Morteza Gharib (Caltech/Northeastern, 2025)",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2503.00609",
+    "key_takeaways": "提出空中/近地动态变形切换方案：基于负载传感器与烟雾可视化测得关键倾角约 60° 的地面效应特性；采用运行在 150 Hz 的形状与高度自适应 MPC（显式包含 z 与倾角 phi）实现超越常规执行器饱和边界的平滑车轮着陆。",
+    "verified_via_search": true
+  },
+  {
+    "id": "tabv_temporal_switch_2026",
+    "topic": "amphibious",
+    "title": "Learning Air-Ground Motion Control with Temporal Mode Switching and Cross-Terrain Tracking",
+    "authors_or_org": "Ruitian Pang, Mingrui Li, et al. (2026)",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.26564",
+    "key_takeaways": "面向陆空双模态车辆（TABV），采用双分支时序模式选择器（输入 20 帧单点 ToF、IMU/里程计历史与垂向参考意图）搭配统一总推力-角速率接口的地面/空中分离 RL 策略；无需稠密地图，在 101 m 交替陆空轨迹实测实现 0.08 m 位置 RMSE。",
+    "verified_via_search": true
+  },
+  {
+    "id": "rpl_silver_2018",
+    "topic": "rl_harsh",
+    "title": "Residual Policy Learning",
+    "authors_or_org": "Tom Silver, Kelsey R. Allen, Joshua B. Tenenbaum, Leslie Pack Kaelbling (MIT)",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1812.06298",
+    "key_takeaways": "将动作分解为不可微基线控制器与可学习残差策略之和 u = pi_0(s) + f_theta(s)，在部分可观测、传感器噪声、模型失配与稀疏长程 MuJoCo 任务中显著优于纯基线与从零训练 RL。",
+    "verified_via_search": true
+  },
+  {
+    "id": "rrl_johannink_2019",
+    "topic": "rl_harsh",
+    "title": "Residual Reinforcement Learning for Robot Control",
+    "authors_or_org": "Tobias Johannink, Shikhar Bahl, Ashvin Nair, et al. (Siemens/UC Berkeley, ICRA 2019)",
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1812.03201",
+    "key_takeaways": "将经典反馈控制器与无模型 RL（TD3）残差叠加 u = pi_H(s_m) + pi_theta(s_m, s_o)，在真机强接触摩擦装配任务中数小时交互即收敛，保留基线刚体运动结构。",
+    "verified_via_search": true
+  },
+  {
+    "id": "hyrl_2022",
+    "topic": "rl_harsh",
+    "title": "Hysteresis-Based RL: Robustifying Reinforcement Learning-based Control Policies via Hybrid Control",
+    "authors_or_org": "Jan de Priester, Ricardo G. Sanfelice, Nathan van de Wouw (ACC 2022)",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2204.00654",
+    "key_takeaways": "HyRL 将 RL 策略封装进混合控制监督框架，引入滞环（hysteresis）切换逻辑与定时器/驻留时间（dwell time）约束，消除决策边界噪声诱发的高频乒乓横跳（Zeno/chattering）。其扩展 MultiHyRL (RLJ/RLC 2024) 进一步给出观测对抗扰动下的多障碍鲁棒性保证。",
+    "verified_via_search": true
+  },
+  {
+    "id": "caps_2021",
+    "topic": "rl_harsh",
+    "title": "Regularizing Action Policies for Smooth Control with Reinforcement Learning",
+    "authors_or_org": "Siddharth Mysore, Bassel El Mabsout, Renato Mancuso, Kate Saenko (Boston University, ICRA 2021)",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2012.06644",
+    "key_takeaways": "提出 CAPS（Conditioning for Action Policy Smoothness），联合惩罚时间相邻动作差（temporal smoothness）与空间邻近状态动作差（spatial smoothness），在实体四旋翼上消除高频电机振荡并降低近 80% 功耗。",
+    "verified_via_search": true
+  },
+  {
+    "id": "option_critic_2017",
+    "topic": "rl_harsh",
+    "title": "The Option-Critic Architecture",
+    "authors_or_org": "Pierre-Luc Bacon, Jean Harb, Doina Precup (McGill University, AAAI 2017)",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1609.05140",
+    "key_takeaways": "在 Semi-MDP 框架下推导选项（Option）策略梯度定理，端到端学习内部策略与终止条件；工程实践需配 deliberation/switching cost 惩罚以防选项退化为单步抖动。",
+    "verified_via_search": true
+  },
+  {
+    "id": "ppo_2017",
+    "topic": "rl_harsh",
+    "title": "Proximal Policy Optimization Algorithms",
+    "authors_or_org": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov (OpenAI)",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1707.06347",
+    "key_takeaways": "提出 PPO 裁剪代理目标（clip_range=0.2），以一阶优化实现近似 TRPO 的策略更新稳定性，成为连续控制与混合机器人高层/残差策略的默认强基线。",
+    "verified_via_search": true
+  },
+  {
+    "id": "gae_2016",
+    "topic": "rl_harsh",
+    "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+    "authors_or_org": "John Schulman, Philipp Moritz, Sergey Levine, Michael I. Jordan, Pieter Abbeel (UC Berkeley, ICLR 2016)",
+    "year": 2016,
+    "url": "https://arxiv.org/abs/1506.02438",
+    "key_takeaways": "提出广义优势估计 GAE(gamma, lambda)，通过指数加权多步 TD 残差精细权衡高维连续控制策略梯度中的偏差与方差（常取 gamma=0.99, lambda=0.95）。",
+    "verified_via_search": true
+  },
+  {
+    "id": "dr_peng_2018",
+    "topic": "rl_harsh",
+    "title": "Sim-to-Real Transfer of Robotic Control with Dynamics Randomization",
+    "authors_or_org": "Xue Bin Peng, Marcin Andrychowicz, Wojciech Zaremba, Pieter Abbeel (OpenAI/UC Berkeley, ICRA 2018)",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1710.06537",
+    "key_takeaways": "在仿真训练中随机化质量、摩擦、质心、阻尼与控制延迟等动力学参数，使策略涌现对模型失配与恶劣扰动的鲁棒适应能力，是 bridging reality gap 与应对 harsh 扰动回归的核心方法。",
+    "verified_via_search": true
+  },
+  {
+    "id": "reward_gaming_2022",
+    "topic": "rl_harsh",
+    "title": "Defining and Characterizing Reward Gaming",
+    "authors_or_org": "Joar Skalse, Nikolaus H. R. Howe, Dmitrii Krasheninnikov, David Krueger (NeurIPS 2022)",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2209.13085",
+    "key_takeaways": "形式化定义 Reward Hacking/Gaming（优化代理奖励导致真实目标退化），证明完全“不可作弊”代理条件极为严苛；提示在模式切换与安全奖励中必须采用硬约束（dwell/corridor）叠加有界塑形，而非单纯堆砌软惩罚。",
+    "verified_via_search": true
+  },
+  {
+    "id": "ai_safety_2016",
+    "topic": "rl_harsh",
+    "title": "Concrete Problems in AI Safety",
+    "authors_or_org": "Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, Dan Mané (OpenAI/Google Brain)",
+    "year": 2016,
+    "url": "https://arxiv.org/abs/1606.06565",
+    "key_takeaways": "系统总结五类工程化 RL 安全问题：避免副作用、避免奖励作弊（Reward Hacking）、可扩展监督、安全探索、分布偏移鲁棒性。",
+    "verified_via_search": true
+  },
+  {
+    "id": "onpolicy_matters_2020",
+    "topic": "tooling",
+    "title": "What Matters In On-Policy Reinforcement Learning? A Large-Scale Empirical Study",
+    "authors_or_org": "Marcin Andrychowicz et al. (Google Research, ICLR 2021)",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2006.05990",
+    "key_takeaways": "通过超 25 万个连续控制智能体实证表明：观测/奖励归一化、正交初始化、tanh 激活、学习率退火、GAE lambda 与值函数系数等代码级细节对 PPO 表现的影响往往大于算法本身。",
+    "verified_via_search": true
+  },
+  {
+    "id": "sb3_2021",
+    "topic": "tooling",
+    "title": "Stable-Baselines3: Reliable Reinforcement Learning Implementations",
+    "authors_or_org": "Antonin Raffin, Ashley Hill, Adam Gleave, Anssi Kanervisto, Maximilian Ernestus, Noah Dormann (JMLR 2021, vol. 22, paper 268)",
+    "year": 2021,
+    "url": "https://jmlr.org/papers/v22/20-1364.html",
+    "key_takeaways": "可靠 PyTorch RL 标准实现库；官方文档明确提示 MlpPolicy PPO 应优先在 CPU 上配合 SubprocVecEnv 多进程并行并挂载 VecNormalize（小 MLP 上 GPU 频繁搬运反而更慢）；sb3-contrib 提供 RecurrentPPO 与面向离散动作的 MaskablePPO（需在环境内实现 action_masks()）。",
+    "verified_via_search": true
+  },
+  {
+    "id": "gymnasium_2024",
+    "topic": "tooling",
+    "title": "Gymnasium: A Standard Interface for Reinforcement Learning Environments",
+    "authors_or_org": "Mark Towers et al. (Farama Foundation)",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2407.17032",
+    "key_takeaways": "现代 RL 环境事实标准 API，明确区分 terminated 与 truncated、显式 seed 管理与 VectorEnv 并行语义，便于与 SB3 和 MuJoCo 无缝对接。",
+    "verified_via_search": true
+  },
+  {
+    "id": "rliable_2021",
+    "topic": "tooling",
+    "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+    "authors_or_org": "Rishabh Agarwal, Max Schwarzer, Pablo Samuel Castro, Aaron C. Courville, Marc G. Bellemare (Google Research, NeurIPS 2021 Outstanding Paper)",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2108.13264",
+    "key_takeaways": "针对少量 seed 下均值/中位数统计脆弱问题，提出并开源 rliable：采用四分位均值（IQM）、分层 Bootstrap 95% 置信区间、性能剖面（performance profiles）与超越概率评测跨 seed 泛化。",
+    "verified_via_search": true
+  }
+]
